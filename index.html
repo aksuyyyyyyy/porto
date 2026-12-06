@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aksama Widi Nugraha · CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-page="home">
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="i-panel i-top"></div><div class="i-panel i-bot"></div>
+    <div class="i-mid">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3M4.7 9.5l4 .8M4.7 9.5l1.2 3.9M27.3 22.5l-4-.8M27.3 22.5l-1.2-3.9M4.7 22.5l1.2-3.9M4.7 22.5l4-.8M27.3 9.5l-4 .8M27.3 9.5l-1.2 3.9"/></svg>
+      <div class="i-name" id="iName"></div>
+    </div>
+  </div>
+  <div class="ring" id="ring" aria-hidden="true"></div>
+  <div class="glow" id="cglow" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="logo" href="#top" data-scroll><span class="mono">AW</span>Aksa</a>
+    <div class="links">
+      <a href="#karya" data-scroll>Karya</a><a href="#lomba" data-scroll>Pengalaman</a><a href="#keahlian" data-scroll>Keahlian</a><a href="karya.html" data-page="karya">Semua karya</a>
+    </div>
+    <a class="btn pri drip magnet" href="#kontak" data-scroll>Hubungi
+      <svg viewBox="0 0 100 9" preserveAspectRatio="none"><path fill="#9ee3ff" d="M0 0h100v1c-3 0-3 6-5 6s-2-5-4-5-3 3-5 3-2-4-5-4-3 7-6 7-2-6-4-6-3 3-5 3-3-5-6-5-2 4-4 4-3-3-5-3-3 6-6 6-2-5-4-5-3 3-5 3-3-4-5-4-2 2-4 2-3-3-5-3-3 5-6 5-2-4-4-4-3 2-4 2V0z"/></svg>
+    </a>
+    <div class="progress" id="progress"></div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <canvas id="ice" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <div class="hero-copy">
+          <div class="badge" id="badge"><i></i><span></span></div>
+          <h1 data-split><span class="ice">Aksama Widi</span><br>Nugraha</h1>
+          <p class="lead hero-fade" id="heroIntro"></p>
+          <div class="cta hero-fade">
+            <a class="btn pri magnet" href="#karya" data-scroll>Lihat karya</a>
+            <a class="btn magnet" href="#kontak" data-scroll>Kontak ↗</a>
+          </div>
+          <p class="small hero-fade" id="heroRoles"></p>
+        </div>
+        <div class="win hero-fade" id="win" aria-label="Kartu profil interaktif">
+          <div class="bar"><b></b><b></b><b></b><span>aksa · profil</span></div>
+          <div class="app"><div class="side" id="side"></div><div class="pane" id="pane"></div></div>
+        </div>
+      </div>
+      <div class="scroll-hint hero-fade"><span></span>Scroll</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="mrow" data-dir="1"></div>
+      <div class="mrow alt" data-dir="-1"></div>
+    </div>
+
+    <section class="band stats">
+      <div class="wrap stat-grid" id="stats"></div>
+      <p class="wrap small">Dihitung otomatis dari daftar karya di halaman ini.</p>
+    </section>
+
+    <section class="band" id="karya">
+      <div class="wrap">
+        <div class="whead">
+          <h2 data-split>Karya <span class="ice">pilihan</span></h2>
+          <div class="rv">
+            <p class="lead">Geser, scroll ke samping, atau ketuk nomor di jalur. <a href="karya.html" class="inline">Lihat semua karya ↗</a></p>
+            <div class="arrows"><button class="btn magnet" id="prev" aria-label="Karya sebelumnya">←</button><button class="btn magnet" id="next" aria-label="Karya berikutnya">→</button></div>
+          </div>
+        </div>
+        <div class="stage" id="stage" tabindex="0" aria-label="Carousel karya, pakai tombol panah"></div>
+        <div class="track" id="track"></div>
+        <div class="sel" aria-live="polite">
+          <div><p class="small" id="selN"></p><h3 id="selT" class="sel-title"></h3><p class="small" id="selE"></p></div>
+          <div><p class="lead" id="selD"></p><div class="feat" id="selF"></div><p class="res-line" id="selR"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hz" id="lomba">
+      <div class="hz-bg" id="hzBg" aria-hidden="true">PENGALAMAN · KOMPETISI · ORGANISASI · PENGALAMAN · KOMPETISI ·</div>
+      <div class="hz-track" id="hzTrack">
+        <div class="hz-panel hz-intro">
+          <h2 data-split>Jejak <span class="ice">pengalaman</span></h2>
+          <p class="lead">Kompetisi dan pengalaman organisasi yang saya jalani tahun ini. Terus scroll.</p>
+          <div class="hz-line"><i id="hzBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="keahlian">
+      <div class="wrap why">
+        <div>
+          <h2 data-split>Keahlian</h2>
+          <div class="box rv">
+            <header><h3>Teknis & Pemrograman</h3></header>
+            <div id="tech"></div>
+          </div>
+        </div>
+        <div class="alt">
+          <div class="box rv">
+            <header><h3>Desain & Bahasa</h3></header>
+            <div id="write"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="kontak">
+      <div class="wrap passes">
+        <div>
+          <h2 data-split>Mari <span class="ice">ngobrol</span></h2>
+          <p class="lead rv" id="looking"></p>
+          <div class="links-list rv" id="contactList"></div>
+          <p class="rack-hint rv">Seret kartunya, lempar, atau tekan ↻ untuk melihat sisi belakang.</p>
+        </div>
+        <div class="rack" id="rack"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="giant" id="giant" aria-hidden="true" data-wave>AKSA</div>
+      <div class="foot-row"><span>© 2026 Aksama Widi Nugraha</span><button class="lite-t" id="liteToggle" role="switch" aria-checked="false"><i></i><span>Mode ringan</span></button></div>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
