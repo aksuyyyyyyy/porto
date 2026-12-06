@@ -78,7 +78,7 @@ export function renderStatic () {
   // stats are counted from WORKS, never typed by hand
   const n = c => WORKS.filter(w => c.includes(w.cat)).length
   const S = [[n(['AI & Web', 'Web']), 'proyek AI dan web'], [n(['Lomba']), 'prestasi kompetisi'], [n(['Organisasi']), 'pengalaman organisasi'], [WORKS.length, 'karya di portofolio']]
-  $('stats').innerHTML = S.map(s => `<div class="stat rv"><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')
+  $('stats').innerHTML = S.map(s => `<div class="stat"><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')
 
   // competition & experience reel (horizontal section)
   const comps = WORKS.filter(w => ['Lomba', 'Organisasi'].includes(w.cat))
