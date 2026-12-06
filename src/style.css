@@ -46,15 +46,14 @@ h2{font-size:clamp(36px,6.4vw,80px)}
 @media (pointer:coarse){.ring{display:none}}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:rgba(10,15,22,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:900 19px Archivo;font-stretch:125%;color:var(--ink);text-decoration:none}
-.logo svg{width:30px;height:30px;color:var(--ice)}
-.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-.links a{color:var(--mute);text-decoration:none;font-weight:600;transition:color .2s}.links a:hover{color:var(--ink)}
-.drip{padding:0 18px;min-height:42px;border-radius:10px 10px 8px 8px}
-.drip svg{position:absolute;left:6px;bottom:-7px;width:calc(100% - 12px);height:9px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);background:rgba(10,15,22,.45);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;font:800 17px Archivo;font-stretch:115%;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}.links a:hover{color:var(--ink)}
+.nav-cta{padding:7px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.nav-cta:hover{border-color:rgba(158,227,255,.45);background:rgba(158,227,255,.08)}
 .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--ice),var(--coral));transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:720px){.links{display:none}.nav .drip{margin-left:auto}}
+@media(max-width:720px){.links{display:none}.nav .nav-cta{margin-left:auto}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px max(5vw,16px) 70px;overflow:hidden}
