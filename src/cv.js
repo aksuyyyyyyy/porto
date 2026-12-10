@@ -58,7 +58,7 @@ export const SKILLS = {
   tech: [
     ['</>', 'Programming (Basic)', 'Python, SQL'],
     ['◈', 'Web Development', 'HTML, CSS, JavaScript'],
-    ['✦', 'AI Development', 'Computer Vision (YOLO, TrOCR), NLP (IndoBERT), FastAPI & PyTorch — LaQris'],
+    ['✦', 'AI Development', 'YOLO, TrOCR, IndoBERT, PyTorch, FastAPI'],
     ['◎', 'Tools & Collaboration', 'Dokumentasi proyek, manajemen data, dan kolaborasi tim']
   ],
   write: [
