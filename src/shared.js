@@ -46,23 +46,29 @@ export function initShell () {
 export function initCursor () {
   if (!matchMedia('(pointer:fine)').matches) return
   const ring = document.getElementById('ring'); if (!ring) return
+  document.documentElement.classList.add('custom-cursor')
   const x = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3' })
   const y = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3' })
+  const dot = document.createElement('div'); dot.className = 'cdot'; dot.setAttribute('aria-hidden', 'true'); document.body.appendChild(dot)
+  const dx = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power2' })
+  const dy = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power2' })
   const glow = document.getElementById('cglow')
   const gx = glow && gsap.quickTo(glow, 'x', { duration: 1.2, ease: 'power3' })
   const gy = glow && gsap.quickTo(glow, 'y', { duration: 1.2, ease: 'power3' })
   addEventListener('pointermove', e => {
     x(e.clientX); y(e.clientY); ring.style.opacity = 1
+    dx(e.clientX); dy(e.clientY); dot.style.opacity = 1
     if (glow) { gx(e.clientX); gy(e.clientY); glow.style.opacity = 1 }
   })
   // labelled ring over things you can drag or open
-  const labels = [['.badge3d', 'Seret'], ['.stage', 'Geser'], ['.sc', 'Buka']]
+  const labels = [['.badge3d', 'Seret'], ['.stage', 'Geser'], ['.sc', 'Buka'], ['.sky .mj', 'Lihat']]
   document.addEventListener('pointerover', e => {
     const t = e.target
     const hit = !t.closest('a,button') && labels.find(([sel]) => t.closest(sel))
     ring.classList.toggle('lbl', !!hit)
     ring.dataset.label = hit ? hit[1] : ''
     ring.classList.toggle('big', !hit && !!t.closest('a,button,input,select'))
+    dot.classList.toggle('hide', !!hit || !!t.closest('a,button,input,select'))
   })
   addEventListener('pointerdown', () => gsap.to(ring, { scale: 0.8, duration: 0.15 }))
   addEventListener('pointerup', () => gsap.to(ring, { scale: 1, duration: 0.4, ease: 'elastic.out(1,0.4)' }))

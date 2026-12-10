@@ -12,6 +12,8 @@ export const PROFILE = {
   program: 'S1 Teknik Komputer (GPA 3.17)',
   yearIn: '2026',
   city: 'Depok, Jawa Barat',
+  coords: '6.40°S · 106.82°E',   // koordinat kota, tampil di pojok hero
+  timezone: 'Asia/Jakarta',      // untuk jam di hero dan footer
   about: 'Mahasiswa Teknik Komputer dengan pengalaman di pengembangan AI, kolaborasi proyek, dan organisasi acara. Berpengalaman mengerjakan proyek berbasis teknologi seperti sistem verifikasi QRIS berbasis AI, serta menangani dokumentasi, logistik, dan administrasi kegiatan.',
   lookingFor: 'kolaborasi proyek AI, pengembangan web, dan kesempatan magang',
   contact: {

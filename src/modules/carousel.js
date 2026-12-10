@@ -35,6 +35,8 @@ export function initCarousel () {
   function sel (i) {
     if (i === shown) return
     shown = i; const w = WORKS[i]
+    // the section takes on the colour of the active work
+    stage.closest('section').style.setProperty('--amb', w.c[1])
     $('selN').textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')} · ${w.cat} ${w.year}`
     $('selT').textContent = w.name
     $('selE').textContent = w.event

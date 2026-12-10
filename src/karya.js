@@ -1,5 +1,7 @@
 import './style.css'
 import './pages.css'
+import './enhance.css'
+import { initAtmos, initTrail, initEyebrows } from './modules/fx.js'
 import { Flip } from 'gsap/Flip'
 import { gsap, still, lite, initShell, initSnow, bindMagnets, initWave } from './shared.js'
 import { splitWords, esc, val } from './modules/ui.js'
@@ -10,6 +12,8 @@ gsap.registerPlugin(Flip)
 const $ = id => document.getElementById(id)
 initShell()
 initSnow($('snow'))
+initAtmos()
+initTrail()
 
 const CATS = [...new Set(WORKS.map(w => w.cat))]
 const CCOL = { 'AI & Web': '#9ee3ff', Web: '#ffd27a', Lomba: '#ffb38a', Organisasi: '#7ef0b8' }
@@ -21,7 +25,9 @@ const st = { q: '', cat: '', sort: 'def' }
 $('chips').innerHTML = `<button class="chip" aria-pressed="true" data-c="">Semua</button>` +
   CATS.map(c => `<button class="chip" aria-pressed="false" data-c="${esc(c)}"><i style="background:${CCOL[c]}"></i>${esc(c)} <small>${WORKS.filter(w => w.cat === c).length}</small></button>`).join('')
 
-$('grid').innerHTML = WORKS.map((w, i) => `<article class="sc" tabindex="0" data-id="${w.id}" aria-label="${esc(w.name)}">
+$('kEyebrow').textContent = `Arsip · ${WORKS.length} karya · ${CATS.length} kategori`
+initEyebrows()
+$('grid').innerHTML = WORKS.map((w, i) => `<article class="sc edge" style="--ec:${CCOL[w.cat]}" tabindex="0" data-id="${w.id}" aria-label="${esc(w.name)}">
   <div class="art">${art(w, 'k' + i)}</div><div class="top badges">${badge(w)}</div><div class="glare"></div>
   <div class="bd"><div class="wn"><i style="background:${CCOL[w.cat]}"></i>${esc(w.event)}</div><h3>${esc(w.name)}</h3>
   <ul>${w.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>

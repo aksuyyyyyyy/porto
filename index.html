@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Aksama Widi Nugraha · CV</title>
+  <meta name="description" content="CV Aksama Widi Nugraha, mahasiswa Teknik Komputer Telkom University: proyek AI dan web, kompetisi, dan organisasi.">
+  <meta name="theme-color" content="#0a0f16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-page="home">
   <div class="intro" id="intro" aria-hidden="true">
@@ -14,22 +16,31 @@
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3M4.7 9.5l4 .8M4.7 9.5l1.2 3.9M27.3 22.5l-4-.8M27.3 22.5l-1.2-3.9M4.7 22.5l1.2-3.9M4.7 22.5l4-.8M27.3 9.5l-4 .8M27.3 9.5l-1.2 3.9"/></svg>
       <div class="i-name" id="iName"></div>
     </div>
+    <div class="i-foot"><span class="i-num"><span id="iNum">0</span>%</span><div class="i-line"><i id="iLine"></i></div><span>Memuat CV</span></div>
   </div>
   <div class="ring" id="ring" aria-hidden="true"></div>
   <div class="glow" id="cglow" aria-hidden="true"></div>
 
   <nav class="nav">
-    <a class="logo" href="#top" data-scroll>Aksa</a>
+    <a class="logo" href="#top" data-scroll><span class="mono">AW</span>Aksa</a>
     <div class="links">
-      <a href="#karya" data-scroll>Karya</a><a href="#lomba" data-scroll>Pengalaman</a><a href="karya.html" data-page="karya">Semua karya</a>
+      <a href="#karya" data-scroll>Karya</a><a href="#lomba" data-scroll>Pengalaman</a><a href="#keahlian" data-scroll>Keahlian</a><a href="karya.html" data-page="karya">Semua karya</a>
     </div>
-    <a class="nav-cta magnet" href="#kontak" data-scroll>Hubungi</a>
+    <a class="btn pri drip magnet" href="#kontak" data-scroll>Hubungi
+      <svg viewBox="0 0 100 9" preserveAspectRatio="none"><path fill="#9ee3ff" d="M0 0h100v1c-3 0-3 6-5 6s-2-5-4-5-3 3-5 3-2-4-5-4-3 7-6 7-2-6-4-6-3 3-5 3-3-5-6-5-2 4-4 4-3-3-5-3-3 6-6 6-2-5-4-5-3 3-5 3-3-4-5-4-2 2-4 2-3-3-5-3-3 5-6 5-2-4-4-4-3 2-4 2V0z"/></svg>
+    </a>
     <div class="progress" id="progress"></div>
   </nav>
 
   <main id="top">
     <section class="hero" id="hero">
       <canvas id="ice" aria-hidden="true"></canvas>
+      <div class="hud" aria-hidden="true">
+        <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
+        <span class="hud-scan"></span>
+        <div class="hud-l"><span id="hudCoords"></span><span id="hudCity"></span></div>
+        <div class="hud-r"><span><b data-clock></b> WIB</span><span class="sig"><i></i><i></i><i></i><i></i><em>Online</em></span></div>
+      </div>
       <div class="hero-in">
         <div class="hero-copy">
           <div class="badge" id="badge"><i></i><span></span></div>
@@ -41,8 +52,8 @@
           </div>
           <p class="small hero-fade" id="heroRoles"></p>
         </div>
-        <div class="win hero-fade" id="win" aria-label="Kartu profil interaktif">
-          <div class="bar"><b></b><b></b><b></b><span>aksa · profil</span></div>
+        <div class="win hero-fade edge live" id="win" aria-label="Kartu profil interaktif">
+          <div class="bar"><b></b><b></b><b></b><span>aksa · profil</span><em>Live</em></div>
           <div class="app"><div class="side" id="side"></div><div class="pane" id="pane"></div></div>
         </div>
       </div>
@@ -55,14 +66,20 @@
     </div>
 
     <section class="band stats">
-      <div class="wrap stat-grid" id="stats"></div>
-      <p class="wrap small">Dihitung otomatis dari daftar karya di halaman ini.</p>
+      <div class="wrap">
+        <p class="eyebrow">00 · Ringkasan</p>
+        <div class="stat-grid" id="stats"></div>
+        <p class="small">Dihitung otomatis dari daftar karya di halaman ini.</p>
+      </div>
     </section>
 
     <section class="band" id="karya">
       <div class="wrap">
         <div class="whead">
-          <h2 data-split>Karya <span class="ice">pilihan</span></h2>
+          <div>
+            <p class="eyebrow">01 · Portofolio</p>
+            <h2 data-split>Karya <span class="ice">pilihan</span></h2>
+          </div>
           <div class="rv">
             <p class="lead">Geser, scroll ke samping, atau ketuk nomor di jalur. <a href="karya.html" class="inline">Lihat semua karya ↗</a></p>
             <div class="arrows"><button class="btn magnet" id="prev" aria-label="Karya sebelumnya">←</button><button class="btn magnet" id="next" aria-label="Karya berikutnya">→</button></div>
@@ -81,6 +98,7 @@
       <div class="hz-bg" id="hzBg" aria-hidden="true">PENGALAMAN · KOMPETISI · ORGANISASI · PENGALAMAN · KOMPETISI ·</div>
       <div class="hz-track" id="hzTrack">
         <div class="hz-panel hz-intro">
+          <p class="eyebrow">02 · Linimasa</p>
           <h2 data-split>Jejak <span class="ice">pengalaman</span></h2>
           <p class="lead">Kompetisi dan pengalaman organisasi yang saya jalani tahun ini. Terus scroll.</p>
           <div class="hz-line"><i id="hzBar"></i></div>
@@ -89,16 +107,21 @@
     </section>
 
     <section class="band" id="keahlian">
-      <div class="wrap why">
-        <div>
-          <h2 data-split>Keahlian</h2>
-          <div class="box rv">
+      <div class="wrap">
+        <div class="sk-head">
+          <div>
+            <p class="eyebrow">03 · Peta keahlian</p>
+            <h2 data-split>Keah<span class="ice">lian</span></h2>
+          </div>
+          <p class="lead rv">Setiap bintang adalah satu keahlian, dan bintang kecil di sekitarnya adalah alat yang saya pakai.</p>
+        </div>
+        <div class="sky-wrap" id="skyWrap"></div>
+        <div class="why">
+          <div class="box rv edge">
             <header><h3>Teknis & Pemrograman</h3></header>
             <div id="tech"></div>
           </div>
-        </div>
-        <div class="alt">
-          <div class="box rv">
+          <div class="box rv edge">
             <header><h3>Desain & Bahasa</h3></header>
             <div id="write"></div>
           </div>
@@ -109,6 +132,7 @@
     <section class="band" id="kontak">
       <div class="wrap passes">
         <div>
+          <p class="eyebrow">04 · Kontak</p>
           <h2 data-split>Mari <span class="ice">ngobrol</span></h2>
           <p class="lead rv" id="looking"></p>
           <div class="links-list rv" id="contactList"></div>
@@ -119,8 +143,21 @@
     </section>
 
     <footer class="foot">
+      <div class="foot-stars" aria-hidden="true"></div>
+      <div class="foot-aurora" aria-hidden="true"></div>
       <div class="giant" id="giant" aria-hidden="true" data-wave>AKSA</div>
-      <div class="foot-row"><span>© 2026 Aksama Widi Nugraha</span><button class="lite-t" id="liteToggle" role="switch" aria-checked="false"><i></i><span>Mode ringan</span></button></div>
+      <svg class="peaks" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pkBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#162636"/><stop offset="1" stop-color="#0c141e"/></linearGradient></defs>
+        <path fill="url(#pkBack)" d="M0 240V150L90 110 160 135 250 70 330 120 420 90 520 140 600 60 690 115 780 85 870 130 960 50 1050 105 1140 80 1230 125 1320 70 1440 120V240Z"/>
+        <path fill="rgba(227,244,255,.5)" d="M250 70 234 82 243 80 248 85 255 79 266 82ZM600 60 584 74 593 72 598 78 605 71 617 74ZM960 50 943 64 952 62 957 68 965 61 977 64ZM1320 70 1304 82 1313 80 1318 85 1325 79 1336 82Z"/>
+        <path fill="#0a0f16" d="M0 240V192L120 152 210 178 320 122 430 170 540 140 650 186 760 130 880 176 990 146 1100 183 1210 136 1320 173 1440 152V240Z"/>
+      </svg>
+      <div class="foot-row">
+        <span>© 2026 Aksama Widi Nugraha · Dibuat dengan Vite, Three.js, dan GSAP</span>
+        <span class="foot-clock" id="footClock"></span>
+        <button class="lite-t" id="liteToggle" role="switch" aria-checked="false"><i></i><span>Mode ringan</span></button>
+        <button class="totop" id="toTop">Kembali ke atas <i>↑</i></button>
+      </div>
     </footer>
   </main>
   <div class="toast" id="toast" role="status"></div>

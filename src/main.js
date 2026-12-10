@@ -1,11 +1,18 @@
 import './style.css'
+import './enhance.css'
 import { gsap, ScrollTrigger, still, lite, initShell, initWave } from './shared.js'
 import { initPreview, renderStatic, splitWords, splitChars } from './modules/ui.js'
 import { initCarousel } from './modules/carousel.js'
 import { initBadges } from './modules/badges.js'
 import { PROFILE } from './cv.js'
+import { initAtmos, initTrail, initClocks, initEyebrows, initNavSpy, initNavHide, tilt } from './modules/fx.js'
+import { initSky } from './modules/sky.js'
 
 const $ = id => document.getElementById(id)
+
+/* always start at the top: the intro plays over the hero */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+scrollTo(0, 0)
 
 /* build content */
 renderStatic()
@@ -13,6 +20,10 @@ initPreview()
 const car = initCarousel()
 initBadges($('rack'))
 const { lenis, arriving } = initShell()
+initAtmos()
+initTrail()
+initClocks(PROFILE.timezone)
+initSky($('skyWrap'))
 
 /* 3D hero, loaded as its own chunk so the page shows first */
 let hero = null
@@ -30,8 +41,35 @@ if (still) {
   $('intro').remove()
   car.spread = 1
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.count })
+  document.querySelectorAll('.stat').forEach(el => { const max = Math.max(...[...document.querySelectorAll('[data-count]')].map(x => +x.dataset.count)); el.style.setProperty('--fill', (+el.querySelector('[data-count]').dataset.count / max).toFixed(2)) })
 } else {
   run()
+}
+// created after the pinned reel so their positions include its scroll length
+initEyebrows()
+initNavSpy()
+initNavHide()
+$('toTop').addEventListener('click', () => { lenis ? lenis.scrollTo(0, { duration: 1.8 }) : scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }) })
+
+/* click the hero sky: a shockwave, the crystals spin, the snow blows away */
+$('hero').addEventListener('pointerdown', e => {
+  if (still || e.target.closest('a,button,.win')) return
+  const r = $('hero').getBoundingClientRect()
+  const s = document.createElement('i'); s.className = 'shock'; $('hero').appendChild(s)
+  gsap.set(s, { x: e.clientX - r.left, y: e.clientY - r.top })
+  gsap.fromTo(s, { scale: 0, opacity: 1 }, { scale: 16, opacity: 0, duration: 1.2, ease: 'expo.out', onComplete: () => s.remove() })
+  hero && hero.impulse()
+})
+
+/* hero letters jump when the pointer brushes them */
+function charsPlay () {
+  if (lite || still || !matchMedia('(pointer:fine)').matches) return
+  heroChars.forEach(ch => ch.addEventListener('pointerenter', () => {
+    if (gsap.isTweening(ch)) return
+    gsap.timeline()
+      .to(ch, { yPercent: -18, rotation: gsap.utils.random(-12, 12), scaleY: 1.1, duration: 0.18, ease: 'power2.out' })
+      .to(ch, { yPercent: 0, rotation: 0, scaleY: 1, duration: 0.9, ease: 'elastic.out(1,0.32)' })
+  }))
 }
 
 function rolesLoop () {
@@ -62,20 +100,24 @@ function run () {
   const done = () => {
     $('intro').remove(); document.body.classList.remove('locked'); lenis && lenis.start()
     if (location.hash) { const t = document.querySelector(location.hash); if (t) lenis ? lenis.scrollTo(t, { offset: -70, immediate: true }) : t.scrollIntoView() }
-    ScrollTrigger.refresh(); rolesLoop()
+    ScrollTrigger.refresh(); rolesLoop(); charsPlay()
   }
   const tl = gsap.timeline({ onComplete: done })
   if (arriving) {
     // coming back from another page: skip the long intro
-    gsap.set('.i-mid', { opacity: 0 })
+    gsap.set('.i-mid, .i-foot', { opacity: 0 })
     tl.to('.i-top', { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 0)
       .to('.i-bot', { yPercent: 100, duration: 0.8, ease: 'expo.inOut' }, 0)
     heroIn(tl, 0.3)
   } else {
+    const cnt = { v: 0 }
     tl.from(introWords, { yPercent: 110, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0)
       .to('#intro path', { strokeDashoffset: 0, duration: lite ? 0.7 : 1.2, ease: 'power2.inOut' }, 0)
+      .to(cnt, { v: 100, duration: lite ? 0.9 : 1.4, ease: 'power2.inOut', onUpdate: () => { $('iNum').textContent = Math.round(cnt.v) } }, 0)
+      .to('#iLine', { scaleX: 1, duration: lite ? 0.9 : 1.4, ease: 'power2.inOut' }, 0)
       .to('#intro svg', { rotate: 120, scale: 0, duration: 0.6, ease: 'back.in(2)' }, '>-0.1')
       .to(introWords, { yPercent: -110, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power3.in' }, '<')
+      .to('.i-foot', { opacity: 0, duration: 0.3 }, '<')
       .to('.i-top', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '>-0.1')
       .to('.i-bot', { yPercent: 100, duration: 1, ease: 'expo.inOut' }, '<')
     heroIn(tl, tl.duration() - 0.6)
@@ -83,8 +125,9 @@ function run () {
 
   /* hero scrubs away; crystals spin with it */
   gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => hero && hero.setScroll(s.progress) } })
-    .to('.hero-copy', { yPercent: -30, opacity: 0, ease: 'none' }, 0)
-    .to('#win', { yPercent: -12, scale: 0.92, opacity: 0.2, ease: 'none' }, 0)
+    // explicit start values: a reload halfway down the page must not freeze the hero at opacity 0
+    .fromTo('.hero-copy', { yPercent: 0, opacity: 1 }, { yPercent: -30, opacity: 0, ease: 'none', immediateRender: false }, 0)
+    .fromTo('#win', { yPercent: 0, scale: 1, opacity: 1 }, { yPercent: -12, scale: 0.92, opacity: 0.2, ease: 'none', immediateRender: false }, 0)
 
   /* headings rise word by word */
   heads.forEach(({ el, words }) => {
@@ -97,6 +140,7 @@ function run () {
 
   /* stats pop, count and fill their bar */
   gsap.from('.stat', { y: 60, rotateX: -30, opacity: 0, transformPerspective: 800, duration: 1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: '#stats', start: 'top 85%' } })
+  tilt([...document.querySelectorAll('.stat')], 6)
   document.querySelectorAll('[data-count]').forEach((el, i, all) => {
     const o = { v: 0 }; const card = el.closest('.stat'); const max = Math.max(...[...all].map(x => +x.dataset.count))
     gsap.to(o, { v: +el.dataset.count, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', onEnter: () => card.style.setProperty('--fill', (+el.dataset.count / max).toFixed(2)) }, onUpdate: () => { el.textContent = Math.round(o.v) } })
@@ -125,8 +169,31 @@ function run () {
   mm.add('(min-width: 801px)', () => {
     const track = $('hzTrack')
     const dist = () => track.scrollWidth - innerWidth
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#lomba', pin: true, scrub: 1, start: 'top top', end: () => '+=' + dist(), invalidateOnRefresh: true } })
-    gsap.to('#hzBar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#lomba', start: 'top top', end: () => '+=' + dist(), scrub: true } })
+    // refreshPriority: measure the pin first so every trigger below it accounts for its length
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#lomba', pin: true, scrub: 1, start: 'top top', end: () => '+=' + dist(), invalidateOnRefresh: true, refreshPriority: 1 } })
+    // one continuous rail under all panels; its glowing tip stays at the same spot on screen
+    const steps = [...track.querySelectorAll('.step')]
+    const rail = document.createElement('div'); rail.className = 'hz-rail'; rail.setAttribute('aria-hidden', 'true')
+    rail.innerHTML = '<i class="rail-fill"></i>' + steps.map(() => '<span class="rail-dot"></span>').join('')
+    track.appendChild(rail)
+    const fill = rail.querySelector('.rail-fill'); const dots = [...rail.querySelectorAll('.rail-dot')]
+    let railX = 0; let railW = 1; let dotX = []
+    const measure = () => {
+      const pad = parseFloat(getComputedStyle(steps[0]).paddingLeft)
+      dotX = steps.map(st => st.offsetLeft + pad)
+      railX = dotX[0]; railW = track.scrollWidth - railX - pad
+      rail.style.left = railX + 'px'; rail.style.width = railW + 'px'
+      dots.forEach((d, i) => { d.style.left = dotX[i] - railX + 'px' })
+    }
+    measure()
+    // follows the smoothed track position, so the tip never drifts
+    const railUpdate = () => {
+      const tip = innerWidth * 0.5 - gsap.getProperty(track, 'x')
+      gsap.set(fill, { scaleX: Math.max(0, Math.min(1, (tip - railX) / railW)) })
+      dots.forEach((d, i) => d.classList.toggle('on', tip >= dotX[i]))
+    }
+    gsap.to('#hzBar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#lomba', start: 'top top', end: () => '+=' + dist(), scrub: true, onRefresh: () => { measure(); railUpdate() } } })
+    tw.eventCallback('onUpdate', railUpdate)
     gsap.fromTo('#hzBg', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '#lomba', start: 'top top', end: () => '+=' + dist(), scrub: 1.5 } })
     document.querySelectorAll('.step').forEach(p => {
       // each panel grows into focus as it reaches the middle, then steps back

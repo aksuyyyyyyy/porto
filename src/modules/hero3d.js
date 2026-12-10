@@ -65,12 +65,20 @@ export function initHero3D (canvas, { still, lite }) {
     const narrow = w < 900
     cluster.userData.base = narrow ? -2.4 : 0.35
     cluster.position.set(narrow ? 0.4 : 3.0, cluster.userData.base, 0)
-    cluster.scale.setScalar(narrow ? 0.8 : 1.45)
+    cluster.userData.s = narrow ? 0.8 : 1.45
+    cluster.scale.setScalar(cluster.userData.s)
   }
   const ro = new ResizeObserver(size); ro.observe(canvas); size()
 
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 }
-  addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - 0.5; ptr.ty = e.clientY / innerHeight - 0.5 })
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0, cx: 9, cy: 9 }
+  addEventListener('pointermove', e => {
+    ptr.tx = e.clientX / innerWidth - 0.5; ptr.ty = e.clientY / innerHeight - 0.5
+    // pointer relative to the canvas, used to push snow aside
+    const r = canvas.getBoundingClientRect(); ptr.cx = (e.clientX - r.left) / r.width - 0.5; ptr.cy = (e.clientY - r.top) / r.height - 0.5
+  })
+  // a click sends the crystals spinning and blows the snow outward
+  let spin = 0; let spinV = 0; let pulse = 0; let blast = 0
+  const halfH = Math.tan(THREE.MathUtils.degToRad(21)) * 10
   let scrollP = 0
   let visible = true
   new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(canvas)
@@ -79,13 +87,21 @@ export function initHero3D (canvas, { still, lite }) {
   function render () {
     const t = (performance.now() - t0) / 1000
     ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05
-    cluster.rotation.y = t * 0.15 + ptr.x * 0.8 + scrollP * 2.5
+    spin += spinV; spinV *= 0.955; pulse *= 0.93; blast *= 0.9
+    cluster.rotation.y = t * 0.15 + ptr.x * 0.8 + scrollP * 2.5 + spin
+    cluster.scale.setScalar(cluster.userData.s * (1 + pulse * 0.09))
     cluster.rotation.x = ptr.y * 0.4 + scrollP * 0.6
     cluster.position.y += (cluster.userData.base - scrollP * 2 - cluster.position.y) * 0.1
     for (const s of shards) s.position.y = s.userData.y + Math.sin(t + s.userData.ph) * 0.08
     for (const f of frags) { const u = f.userData; u.a += u.s * 0.01; f.position.set(Math.cos(u.a) * u.r, u.y + Math.sin(t + u.a) * 0.2, Math.sin(u.a) * u.r); f.rotation.x += 0.01; f.rotation.y += 0.02 }
     const p = sg.attributes.position.array
+    const halfW = halfH * camera.aspect
+    const wx = ptr.cx * 2 * halfW; const wy = -ptr.cy * 2 * halfH
+    const R = 1.3 + blast * 3.5; const R2 = R * R; const push = 0.1 + blast * 0.35
     for (let i = 0; i < N; i++) {
+      const k = (10 - p[i * 3 + 2]) / 10
+      const dx = p[i * 3] - wx * k; const dy = p[i * 3 + 1] - wy * k; const d2 = dx * dx + dy * dy
+      if (d2 < R2) { const d = Math.sqrt(d2) || 0.001; const f = (R - d) / R * push; p[i * 3] += dx / d * f; p[i * 3 + 1] += dy / d * f }
       p[i * 3 + 1] -= spd[i]
       p[i * 3] += Math.sin(t * 0.6 + i) * 0.002 + ptr.x * 0.004
       if (p[i * 3 + 1] < -7) p[i * 3 + 1] = 7
@@ -106,5 +122,8 @@ export function initHero3D (canvas, { still, lite }) {
     })
   }
 
-  return { setScroll (v) { scrollP = v; if (still) render() } }
+  return {
+    setScroll (v) { scrollP = v; if (still) render() },
+    impulse () { spinV += 0.11; pulse = 1; blast = 1 }
+  }
 }

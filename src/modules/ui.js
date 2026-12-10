@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { lite } from '../env.js'
 import { PROFILE, WORKS, SKILLS, MARQUEE } from '../cv.js'
 import { toast, bindMagnets } from '../shared.js'
+import { scene } from '../scene.js'
 
 const $ = id => document.getElementById(id)
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -78,11 +79,19 @@ export function renderStatic () {
   // stats are counted from WORKS, never typed by hand
   const n = c => WORKS.filter(w => c.includes(w.cat)).length
   const S = [[n(['AI & Web', 'Web']), 'proyek AI dan web'], [n(['Lomba']), 'prestasi kompetisi'], [n(['Organisasi']), 'pengalaman organisasi'], [WORKS.length, 'karya di portofolio']]
-  $('stats').innerHTML = S.map(s => `<div class="stat"><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')
+  // (no .rv here: the stats have their own entrance, two "from" tweens would leave them invisible)
+  $('stats').innerHTML = S.map((s, i) => `<div class="stat edge"><div class="stat-top"><em>T-0${i + 1}</em><svg class="dial" viewBox="0 0 44 44" aria-hidden="true"><circle class="d-bg" cx="22" cy="22" r="18"/><circle class="d-fg" cx="22" cy="22" r="18"/></svg></div><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join('')
 
   // competition & experience reel (horizontal section)
   const comps = WORKS.filter(w => ['Lomba', 'Organisasi'].includes(w.cat))
-  $('hzTrack').insertAdjacentHTML('beforeend', comps.map((w, i) => `<div class="hz-panel step"><div class="step-n">${String(i + 1).padStart(2, '0')}</div><div class="slab"><div class="face">${esc(w.name.length > 16 ? w.cat : w.name)}</div></div><h3>${esc(w.event)}</h3><p>${esc(w.d)}</p><p class="res-line${/juara|winner|place/i.test(w.result) ? ' win' : ''}">Hasil ${val(w.result, 'isi hasil lomba')}</p></div>`).join(''))
+  $('hzTrack').insertAdjacentHTML('beforeend', comps.map((w, i) => {
+    const [role, when] = w.event.split(' · ')
+    return `<div class="hz-panel step">
+      <span class="rail-date">${esc(when || w.year)}</span>
+      <div class="step-n">${String(i + 1).padStart(2, '0')}</div>
+      <div class="slab"><div class="face"><div class="face-art">${scene({ c: w.c, k: w.kind }, 'h' + i)}</div><div class="face-txt"><em>${esc(w.cat)}</em><span>${esc(w.name.split(' · ')[0])}</span></div></div></div>
+      <h3>${esc(role)}</h3><p>${esc(w.d)}</p><p class="res-line${/juara|winner|place/i.test(w.result) ? ' win' : ''}">Hasil ${val(w.result, 'isi hasil lomba')}</p></div>`
+  }).join(''))
 
   $('tech').innerHTML = SKILLS.tech.map(r => `<div class="row yes"><i>${esc(r[0])}</i><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join('')
   $('write').innerHTML = SKILLS.write.map(r => `<div class="row yes"><i>${esc(r[0])}</i><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join('')
@@ -92,6 +101,10 @@ export function renderStatic () {
   const C = P.contact
   const items = [['Email', C.email, C.email ? 'mailto:' + C.email : ''], ['Telepon', C.phone, C.phone ? 'tel:' + C.phone : ''], ['LinkedIn', C.linkedin, C.linkedin], ['GitHub', C.github, C.github], ['Instagram', C.instagram, C.instagram]]
   $('contactList').innerHTML = items.map(([k, v, href]) => `<div class="crow"><span class="k">${k}</span>${v ? `<a href="${esc(href)}" class="v">${esc(v.replace(/^https?:\/\//, ''))}</a>` : val('', 'isi ' + k.toLowerCase() + ' di cv.js')}${k === 'Email' && v ? '<button class="btn sm" id="copyMail">Salin</button>' : ''}</div>`).join('')
+  if (C.email) $('contactList').insertAdjacentHTML('afterend', `<a class="btn pri big magnet rv" href="mailto:${esc(C.email)}">Kirim email <span>↗</span></a>`)
+  $('hudCoords').textContent = P.coords || ''
+  $('hudCity').textContent = P.city || ''
+  $('footClock').innerHTML = `${esc((P.city || '').split(',')[0])} · <b data-clock="short"></b> WIB`
   const cm = $('copyMail')
   if (cm) cm.addEventListener('click', async () => { try { await navigator.clipboard.writeText(C.email); toast('Email disalin') } catch (e) { toast(C.email) } })
 
