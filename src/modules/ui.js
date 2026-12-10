@@ -70,7 +70,7 @@ export function initPreview () {
 export function renderStatic () {
   const P = PROFILE
   $('badge').querySelector('span').textContent = 'Mahasiswa ' + P.campus.split(' (')[0]
-  $('heroIntro').textContent = P.intro
+  if ($('heroIntro')) $('heroIntro').textContent = P.intro
   $('heroRoles').innerHTML = `<span class="role-lbl">Fokus</span><span class="role-txt" id="roleTxt">${esc(P.roles[0])}</span>`
 
   const row = (arr, dir) => [...arr, ...arr, ...arr].map(t => `<span>${esc(dir > 0 ? t : t.toUpperCase())}</span><b>✻</b>`).join('')
