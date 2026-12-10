@@ -36,7 +36,7 @@ export const WORKS = [
     event: 'Aplikasi Keuangan RW · Feb 2026 – Jun 2026',
     d: 'Aplikasi manajemen keuangan berbasis web untuk RW (Rukun Warga) guna mencatat pemasukan, pengeluaran, mengelola saldo, dan memantau laporan keuangan secara transparan.',
     tools: ['Python', 'SQL'], result: 'Selesai' },
-  { id: 'hacknusa-2026', name: 'HackNusa 2026', cat: 'Lomba', year: 2026, kind: 'keep', c: ['#ffe7a6', '#b8862b', '#3a2a0d'],
+  { id: 'hacknusa-2026', name: 'HackNusa 2026', cat: 'Lomba', year: 2026, kind: 'keep', img: './hacknusa-2026.jpg', imgFit: 'cover', c: ['#ffe7a6', '#b8862b', '#3a2a0d'],
     event: 'Telkom University X Kaspersky · Okt 2026',
     d: 'Berpartisipasi dalam HackNusa 2026 dengan mengembangkan ide produk yang berfokus pada Secure Digital Payments & Fintech.',
     tools: ['Fintech', 'Secure Digital Payments', 'Product Ideation'], result: 'Juara 2 (2nd Place)' },

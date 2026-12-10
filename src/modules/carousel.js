@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id)
 // 3D coverflow carousel on a curved track; drag, wheel, keys, nodes.
 export function initCarousel () {
   const stage = $('stage'); const N = WORKS.length
-  stage.innerHTML = WORKS.map((w, i) => `<figure class="card${w.img ? ' has-img' : ''}">${scene({ c: w.c, k: w.kind, img: w.img }, i)}<figcaption><small>${esc(w.cat)}</small>${esc(w.name)}</figcaption></figure>`).join('')
+  stage.innerHTML = WORKS.map((w, i) => `<figure class="card${w.img ? ' has-img' : ''}">${scene({ c: w.c, k: w.kind, img: w.img, imgFit: w.imgFit }, i)}<figcaption><small>${esc(w.cat)}</small>${esc(w.name)}</figcaption></figure>`).join('')
   const cards = [...stage.children]
   const st = { pos: 1, spread: 0 }
   let target = 1; let drag = null; let shown = -1

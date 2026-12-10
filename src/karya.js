@@ -17,7 +17,7 @@ initTrail()
 
 const CATS = [...new Set(WORKS.map(w => w.cat))]
 const CCOL = { 'AI & Web': '#9ee3ff', Web: '#ffd27a', Lomba: '#ffb38a', Organisasi: '#7ef0b8' }
-const art = (w, id) => scene({ c: w.c, k: w.kind, img: w.img }, id)
+const art = (w, id) => scene({ c: w.c, k: w.kind, img: w.img, imgFit: w.imgFit }, id)
 const badge = w => `<span class="bdg" style="background:${CCOL[w.cat]}22;color:${CCOL[w.cat]}">${esc(w.cat)}</span><span class="bdg" style="background:rgba(10,15,22,.6);color:#e3f4ff">${w.year}</span>`
 
 const st = { q: '', cat: '', sort: 'def' }
