@@ -30,8 +30,8 @@ export const PROFILE = {
 export const WORKS = [
   { id: 'laqris', name: 'LaQris', cat: 'AI & Web', year: 2026, kind: 'cave', img: './laqris-logo.jpg', c: ['#7fe6e0', '#1b3d4f', '#0b1a22'],
     event: 'Proyek Pribadi (Private) · Agu 2026 – Sekarang',
-    d: 'Sistem verifikasi QRIS berbasis AI (YOLO, TrOCR, dan NLP IndoBERT) untuk mendeteksi ketidakcocokan identitas merchant, klasifikasi ulasan, dan mencegah penipuan kode QR.',
-    tools: ['Python', 'PyTorch', 'YOLO', 'TrOCR', 'IndoBERT (NLP)', 'FastAPI'], result: 'Aktif dikembangkan' },
+    d: 'Lapisan keamanan pra-pembayaran (pre-payment security layer) berbasis AI untuk mencegah penipuan stiker QRIS palsu. Memadukan YOLO OBB dan TrOCR untuk membaca identitas fisik stiker lalu mencocokkannya dengan payload digital EMVCo/CRC, serta IndoBERT (NLP) untuk menganalisis ulasan pengguna dan menentukan keputusan risiko merchant (ALLOW, WARN, atau BLOCK) dengan latensi ~0,53 detik.',
+    tools: ['Python', 'PyTorch', 'YOLO OBB', 'TrOCR', 'IndoBERT (NLP)', 'FastAPI', 'EMVCo & Risk Engine'], result: 'Aktif dikembangkan' },
   { id: 'kas-rw', name: 'Kas RW', cat: 'Web', year: 2026, kind: 'city', c: ['#9fe8ff', '#1e7fa8', '#0d2236'],
     event: 'Aplikasi Keuangan RW · Feb 2026 – Jun 2026',
     d: 'Aplikasi manajemen keuangan berbasis web untuk RW (Rukun Warga) guna mencatat pemasukan, pengeluaran, mengelola saldo, dan memantau laporan keuangan secara transparan.',
