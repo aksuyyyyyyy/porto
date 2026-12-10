@@ -30,8 +30,8 @@ export const PROFILE = {
 export const WORKS = [
   { id: 'laqris', name: 'LaQris', cat: 'AI & Web', year: 2026, kind: 'cave', c: ['#7fe6e0', '#1b3d4f', '#0b1a22'],
     event: 'Proyek Pribadi (Private) · Agu 2026 – Sekarang',
-    d: 'Sistem verifikasi QRIS berbasis AI untuk mendeteksi ketidakcocokan identitas merchant dan mencegah penipuan pembayaran kode QR.',
-    tools: ['Python', 'HTML', 'JavaScript', 'CSS'], result: 'Aktif dikembangkan' },
+    d: 'Sistem verifikasi QRIS berbasis AI (YOLO, TrOCR, dan NLP IndoBERT) untuk mendeteksi ketidakcocokan identitas merchant, klasifikasi ulasan, dan mencegah penipuan kode QR.',
+    tools: ['Python', 'PyTorch', 'YOLO', 'TrOCR', 'IndoBERT (NLP)', 'FastAPI'], result: 'Aktif dikembangkan' },
   { id: 'kas-rw', name: 'Kas RW', cat: 'Web', year: 2026, kind: 'city', c: ['#9fe8ff', '#1e7fa8', '#0d2236'],
     event: 'Aplikasi Keuangan RW · Feb 2026 – Jun 2026',
     d: 'Aplikasi manajemen keuangan berbasis web untuk RW (Rukun Warga) guna mencatat pemasukan, pengeluaran, mengelola saldo, dan memantau laporan keuangan secara transparan.',
@@ -58,7 +58,7 @@ export const SKILLS = {
   tech: [
     ['</>', 'Programming (Basic)', 'Python, SQL'],
     ['◈', 'Web Development', 'HTML, CSS, JavaScript'],
-    ['✦', 'AI Development', 'Sistem verifikasi QRIS berbasis AI (LaQris)'],
+    ['✦', 'AI Development', 'Computer Vision (YOLO, TrOCR), NLP (IndoBERT), FastAPI & PyTorch — LaQris'],
     ['◎', 'Tools & Collaboration', 'Dokumentasi proyek, manajemen data, dan kolaborasi tim']
   ],
   write: [
