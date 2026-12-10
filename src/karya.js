@@ -17,7 +17,7 @@ initTrail()
 
 const CATS = [...new Set(WORKS.map(w => w.cat))]
 const CCOL = { 'AI & Web': '#9ee3ff', Web: '#ffd27a', Lomba: '#ffb38a', Organisasi: '#7ef0b8' }
-const art = (w, id) => scene({ c: w.c, k: w.kind }, id)
+const art = (w, id) => scene({ c: w.c, k: w.kind, img: w.img }, id)
 const badge = w => `<span class="bdg" style="background:${CCOL[w.cat]}22;color:${CCOL[w.cat]}">${esc(w.cat)}</span><span class="bdg" style="background:rgba(10,15,22,.6);color:#e3f4ff">${w.year}</span>`
 
 const st = { q: '', cat: '', sort: 'def' }
@@ -109,7 +109,7 @@ function openModal (id, cardEl) {
     gsap.fromTo('.scrim', { opacity: 0 }, { opacity: 1, duration: 0.4 })
     const from = morphFrom(sheet, fromCard)
     gsap.fromTo(sheet, from, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, borderRadius: 22, duration: 0.75, ease: 'expo.out', transformOrigin: '50% 50%' })
-    gsap.fromTo('.m-art svg', { scale: 1.3 }, { scale: 1, duration: 1.1, ease: 'expo.out' })
+    gsap.fromTo('.m-art svg, .m-art .cover-img', { scale: 1.3 }, { scale: 1, duration: 1.1, ease: 'expo.out' })
     gsap.from('.m-body > *', { y: 22, opacity: 0, stagger: 0.05, duration: 0.5, delay: 0.25, ease: 'power3.out' })
   }
   sheet.focus()
@@ -145,5 +145,5 @@ if (!still) {
   gsap.from('.tools', { y: 30, opacity: 0, duration: 0.7, delay: 0.4, ease: 'power3.out' })
   gsap.fromTo('.chip', { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.4, delay: 0.55, clearProps: 'transform,opacity' })
   gsap.fromTo('.sc', { y: 70, opacity: 0, clipPath: 'inset(30% 0 0 0 round 18px)' }, { y: 0, opacity: 1, clipPath: 'inset(0% 0 0 0 round 18px)', stagger: lite ? 0.03 : 0.08, duration: 1, delay: 0.5, ease: 'expo.out', clearProps: 'transform,opacity,clipPath' })
-  gsap.fromTo('.sc .art svg', { scale: 1.4 }, { scale: 1, stagger: lite ? 0.03 : 0.08, duration: 1.4, delay: 0.5, ease: 'expo.out' })
+  gsap.fromTo('.sc .art svg, .sc .art .cover-img', { scale: 1.4 }, { scale: 1, stagger: lite ? 0.03 : 0.08, duration: 1.4, delay: 0.5, ease: 'expo.out' })
 }

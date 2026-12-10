@@ -28,7 +28,7 @@ export const PROFILE = {
 // kind = gaya gambar sampul (peaks, tower, sea, city, isles, dunes, cave, keep)
 // result = hasil lomba atau status akhir; '' tampil sebagai kotak kosong
 export const WORKS = [
-  { id: 'laqris', name: 'LaQris', cat: 'AI & Web', year: 2026, kind: 'cave', c: ['#7fe6e0', '#1b3d4f', '#0b1a22'],
+  { id: 'laqris', name: 'LaQris', cat: 'AI & Web', year: 2026, kind: 'cave', img: './laqris-logo.jpg', c: ['#7fe6e0', '#1b3d4f', '#0b1a22'],
     event: 'Proyek Pribadi (Private) · Agu 2026 – Sekarang',
     d: 'Sistem verifikasi QRIS berbasis AI (YOLO, TrOCR, dan NLP IndoBERT) untuk mendeteksi ketidakcocokan identitas merchant, klasifikasi ulasan, dan mencegah penipuan kode QR.',
     tools: ['Python', 'PyTorch', 'YOLO', 'TrOCR', 'IndoBERT (NLP)', 'FastAPI'], result: 'Aktif dikembangkan' },

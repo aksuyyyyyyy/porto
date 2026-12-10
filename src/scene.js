@@ -1,5 +1,6 @@
 // Small SVG scenes used as cover art for each piece of work.
 export function scene (w, i) {
+  if (w.img) return `<img class="cover-img" src="${w.img}" alt="" loading="lazy">`
   const [a, b, c] = w.c
   const g = 'g' + i
   let s = `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="250" fill="url(#${g})"/>`

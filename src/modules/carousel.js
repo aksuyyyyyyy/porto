@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id)
 // 3D coverflow carousel on a curved track; drag, wheel, keys, nodes.
 export function initCarousel () {
   const stage = $('stage'); const N = WORKS.length
-  stage.innerHTML = WORKS.map((w, i) => `<figure class="card">${scene({ c: w.c, k: w.kind }, i)}<figcaption><small>${esc(w.cat)}</small>${esc(w.name)}</figcaption></figure>`).join('')
+  stage.innerHTML = WORKS.map((w, i) => `<figure class="card${w.img ? ' has-img' : ''}">${scene({ c: w.c, k: w.kind, img: w.img }, i)}<figcaption><small>${esc(w.cat)}</small>${esc(w.name)}</figcaption></figure>`).join('')
   const cards = [...stage.children]
   const st = { pos: 1, spread: 0 }
   let target = 1; let drag = null; let shown = -1
@@ -50,7 +50,7 @@ export function initCarousel () {
     gsap.fromTo(cards[i], { '--sh': '-120%' }, { '--sh': '120%', duration: 0.9, ease: 'power2.inOut' })
   }
 
-  const arts = cards.map(c => c.querySelector('svg'))
+  const arts = cards.map(c => c.querySelector('svg, .cover-img'))
   let lastFront = -1
   function layout (time = 0) {
     const sp = stage.clientWidth < 600 ? 0.55 : 0.62; const cw = cards[0].offsetWidth; const k = st.spread
