@@ -35,6 +35,19 @@ import('./modules/hero3d.js')
   .then(m => { hero = heroRef.current = m.initHero3D($('ice'), { still, lite }) })
   .catch(() => $('ice').remove())
 
+/* hero photo: on wide screens it sits inside the profile window, above the tabs, so it
+   never collides with the window or the crystals; on phones it stays beside the name */
+const portrait = $('portrait')
+const ptHome = document.querySelector('.hero-side')
+const ptWide = matchMedia('(min-width: 901px)')
+function placePortrait () {
+  const app = $('win').querySelector('.app')
+  if (ptWide.matches) app.insertBefore(portrait, app.firstChild); else ptHome.appendChild(portrait)
+  document.documentElement.classList.toggle('pt-in', ptWide.matches)
+}
+placePortrait()
+ptWide.addEventListener('change', () => { placePortrait(); ScrollTrigger.refresh() })
+
 /* split headings: hero by letter, the rest by word */
 const heroChars = splitChars(document.querySelector('.hero h1'))
 heroChars.forEach((c, i) => c.style.setProperty('--i', i))
@@ -118,7 +131,7 @@ function heroIn (tl, at) {
     .from('#badge', { scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(2)' }, at + 0.1)
     .from('#win', { rotateY: -35, rotateX: 12, z: -200, duration: 1.4, ease: 'expo.out' }, at + 0.3)
     // the photo lands last and settles onto the window, like a pass being clipped on
-    .from('#portrait', { y: -70, scale: 1.15, opacity: 0, duration: 1.1, ease: 'back.out(1.6)' }, at + 0.75)
+    .from('#portrait', { y: () => ptWide.matches ? 0 : -60, scale: () => ptWide.matches ? 0.9 : 1.15, opacity: 0, duration: 1.1, ease: 'expo.out' }, at + 0.7)
 }
 
 function run () {
@@ -156,7 +169,8 @@ function run () {
     // explicit start values: a reload halfway down the page must not freeze the hero at opacity 0
     .fromTo('.hero-copy', { yPercent: 0, opacity: 1 }, { yPercent: -30, opacity: 0, ease: 'none', immediateRender: false }, 0)
     .fromTo('#win', { yPercent: 0, scale: 1, opacity: 1 }, { yPercent: -12, scale: 0.92, opacity: 0.2, ease: 'none', immediateRender: false }, 0)
-    .fromTo('#portrait', { yPercent: 0, opacity: 1 }, { yPercent: -40, opacity: 0, ease: 'none', immediateRender: false }, 0)
+    // inside the window on desktop it already fades with it; on phones it leaves with the name
+    .fromTo('#portrait', { yPercent: 0, opacity: 1 }, { yPercent: () => ptWide.matches ? 0 : -40, opacity: () => ptWide.matches ? 1 : 0, ease: 'none', immediateRender: false }, 0)
 
   /* headings rise word by word */
   heads.forEach(({ el, words }) => {

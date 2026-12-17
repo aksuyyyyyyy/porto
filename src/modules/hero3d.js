@@ -34,7 +34,7 @@ export function initHero3D (canvas, { still, lite }) {
   const frags = []
   for (let i = 0; i < (lite ? 8 : 26); i++) {
     const f = new THREE.Mesh(fragGeo, mat)
-    f.userData = { r: 2.2 + Math.random() * 1.8, a: Math.random() * 6.28, s: 0.15 + Math.random() * 0.3, y: (Math.random() - 0.5) * 3 }
+    f.userData = { r: 1.9 + Math.random() * 1.1, a: Math.random() * 6.28, s: 0.15 + Math.random() * 0.3, y: (Math.random() - 0.5) * 3 }
     cluster.add(f); frags.push(f)
   }
 
@@ -64,8 +64,8 @@ export function initHero3D (canvas, { still, lite }) {
     camera.aspect = w / h; camera.updateProjectionMatrix()
     const narrow = w < 900
     cluster.userData.base = narrow ? -2.4 : 0.35
-    cluster.position.set(narrow ? 0.4 : 3.0, cluster.userData.base, 0)
-    cluster.userData.s = narrow ? 0.8 : 1.45
+    cluster.position.set(narrow ? 0.4 : 3.3, cluster.userData.base, 0)
+    cluster.userData.s = narrow ? 0.8 : 1.25
     cluster.scale.setScalar(cluster.userData.s)
   }
   const ro = new ResizeObserver(size); ro.observe(canvas); size()
