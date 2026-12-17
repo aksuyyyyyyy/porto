@@ -2,12 +2,27 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   <title>Semua karya · Aksama Widi Nugraha</title>
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* critical: shown before the main CSS arrives, so a refresh never flashes white or a giant icon */
+    html,body{margin:0;background:#0a0f16;color:#e3f4ff;color-scheme:dark}
+    :where(svg:not([width])){width:1.2em;height:1.2em}
+    :where(.intro){position:fixed;inset:0;z-index:100;background:#070b11;color:#9ee3ff}
+    :where(.intro svg){width:84px;height:84px}
+    :where(.intro svg path){stroke-dasharray:200;stroke-dashoffset:200}
+    :where(.i-foot){display:none}
+    :where(.intro .i-mid){position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+    :where(.ring,.glow,.toast){opacity:0}
+  </style>
 </head>
 <body data-page="karya" class="inner">
   <canvas id="snow" class="snow" aria-hidden="true"></canvas>
@@ -15,7 +30,12 @@
   <div class="glow" id="cglow" aria-hidden="true"></div>
 
   <nav class="nav">
-    <a class="logo" href="index.html">Aksa</a>
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>Aksa</a>
+    <div class="links">
+      <a href="index.html">Beranda</a>
+      <a href="karya.html" data-page="karya">Semua karya</a>
+    </div>
+    <a class="btn sm pri nav-cta magnet" href="index.html#kontak">Hubungi <span aria-hidden="true">↗</span></a>
     <div class="progress" id="progress"></div>
   </nav>
 
@@ -60,7 +80,8 @@
 
   <div class="modal" id="modal" hidden>
     <div class="scrim" data-close></div>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" data-lenis-prevent>
+      <span class="grab" aria-hidden="true"></span>
       <div class="m-art" id="mArt"></div>
       <button class="x" data-close aria-label="Tutup">×</button>
       <div class="m-body">
@@ -71,6 +92,7 @@
         <h3>Ajang atau konteks</h3><p id="mEvent" style="margin:0"></p>
         <h3>Alat dan keahlian</h3><ul class="ticks" id="mFeat"></ul>
         <h3>Hasil</h3><p id="mRes" style="margin:0"></p>
+        <div class="m-nav"><button class="btn sm" id="mPrev" aria-label="Karya sebelumnya">← Sebelumnya</button><span class="small" id="mPos"></span><button class="btn sm" id="mNext" aria-label="Karya berikutnya">Berikutnya →</button></div>
       </div>
     </div>
   </div>

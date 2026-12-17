@@ -5,12 +5,14 @@ import { initAtmos, initTrail, initEyebrows } from './modules/fx.js'
 import { Flip } from 'gsap/Flip'
 import { gsap, still, lite, initShell, initSnow, bindMagnets, initWave } from './shared.js'
 import { splitWords, esc, val } from './modules/ui.js'
+import './mobile.css'
 import { WORKS } from './cv.js'
 import { scene } from './scene.js'
+import { initDock, initRipple, initPress, onSwipe, buzz } from './modules/interact.js'
 
 gsap.registerPlugin(Flip)
 const $ = id => document.getElementById(id)
-initShell()
+const { lenis } = initShell()
 initSnow($('snow'))
 initAtmos()
 initTrail()
@@ -90,10 +92,13 @@ if (!lite && matchMedia('(pointer:fine)').matches) {
   $('grid').addEventListener('pointerout', e => { const el = e.target.closest('.sc'); if (el && !el.contains(e.relatedTarget)) gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.5 }) })
 }
 
-let lastFocus = null; let fromCard = null
+let lastFocus = null; let fromCard = null; let curId = null
+// works in the order they are shown right now (after search, filter and sort)
+const shownIds = () => [...$('grid').querySelectorAll('.sc')].filter(el => el.style.display !== 'none').map(el => el.dataset.id)
 function openModal (id, cardEl) {
-  fromCard = cardEl || null
-  const w = WORKS.find(x => x.id === id)
+  const w = WORKS.find(x => x.id === id); if (!w) return
+  fromCard = cardEl || null; curId = id
+  try { history.replaceState(null, '', '#' + id) } catch (e) {}
   $('mArt').innerHTML = art(w, 'm' + id)
   $('mWorld').textContent = `${w.cat} · ${w.year}`
   $('mTitle').textContent = w.name
@@ -102,13 +107,15 @@ function openModal (id, cardEl) {
   $('mEvent').textContent = w.event
   $('mFeat').innerHTML = w.tools.map(t => `<li>${esc(t)}</li>`).join('')
   $('mRes').innerHTML = val(w.result, 'isi hasil di cv.js')
+  const ids = shownIds(); const k = ids.indexOf(id)
+  $('mPos').textContent = k > -1 ? `${k + 1} / ${ids.length}` : ''
   lastFocus = document.activeElement
-  $('modal').hidden = false; document.body.style.overflow = 'hidden'
+  $('modal').hidden = false; document.body.style.overflow = 'hidden'; document.documentElement.classList.add('modal-open'); lenis && lenis.stop()
   const sheet = $('modal').querySelector('.sheet')
   if (!still) {
     gsap.fromTo('.scrim', { opacity: 0 }, { opacity: 1, duration: 0.4 })
     const from = morphFrom(sheet, fromCard)
-    gsap.fromTo(sheet, from, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, borderRadius: 22, duration: 0.75, ease: 'expo.out', transformOrigin: '50% 50%' })
+    gsap.fromTo(sheet, from, { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1, borderRadius: matchMedia('(max-width: 640px)').matches ? '22px 22px 0px 0px' : 22, duration: 0.75, ease: 'expo.out', transformOrigin: '50% 50%' })
     gsap.fromTo('.m-art svg, .m-art .cover-img', { scale: 1.3 }, { scale: 1, duration: 1.1, ease: 'expo.out' })
     gsap.from('.m-body > *', { y: 22, opacity: 0, stagger: 0.05, duration: 0.5, delay: 0.25, ease: 'power3.out' })
   }
@@ -121,8 +128,30 @@ function morphFrom (sheet, card) {
   const sr = sheet.getBoundingClientRect(); const cr = card.getBoundingClientRect()
   return { x: cr.left + cr.width / 2 - (sr.left + sr.width / 2), y: cr.top + cr.height / 2 - (sr.top + sr.height / 2), scaleX: cr.width / sr.width, scaleY: cr.height / sr.height, opacity: 0.4, borderRadius: 18 }
 }
+// step to the previous or next work without closing the sheet
+function stepModal (dir) {
+  const ids = shownIds(); if (ids.length < 2) return
+  const k = ids.indexOf(curId); const next = ids[(k + dir + ids.length) % ids.length]
+  const w = WORKS.find(x => x.id === next); curId = next; buzz()
+  try { history.replaceState(null, '', '#' + next) } catch (e) {}
+  const body = $('modal').querySelector('.sheet')
+  const swap = () => {
+    $('mArt').innerHTML = art(w, 'm' + next + Date.now())
+    $('mWorld').textContent = `${w.cat} · ${w.year}`; $('mTitle').textContent = w.name; $('mBadges').innerHTML = badge(w)
+    $('mDesc').textContent = w.d; $('mEvent').textContent = w.event
+    $('mFeat').innerHTML = w.tools.map(t => `<li>${esc(t)}</li>`).join(''); $('mRes').innerHTML = val(w.result, 'isi hasil di cv.js')
+    $('mPos').textContent = `${ids.indexOf(next) + 1} / ${ids.length}`
+    body.scrollTop = 0
+    fromCard = $('grid').querySelector(`.sc[data-id="${CSS.escape(next)}"]`)
+  }
+  if (still) return swap()
+  gsap.timeline()
+    .to('.m-art, .m-body', { x: -40 * dir, opacity: 0, duration: 0.2, ease: 'power2.in' })
+    .add(swap)
+    .fromTo('.m-art, .m-body', { x: 40 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' })
+}
 function closeModal () {
-  const done = () => { $('modal').hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus() }
+  const done = () => { $('modal').hidden = true; document.body.style.overflow = ''; document.documentElement.classList.remove('modal-open'); lenis && lenis.start(); lastFocus && lastFocus.focus(); try { history.replaceState(null, '', location.pathname + location.search) } catch (e) {} }
   if (still) return done()
   gsap.to('.scrim', { opacity: 0, duration: 0.35 })
   const sheet = $('modal').querySelector('.sheet')
@@ -132,10 +161,50 @@ function closeModal () {
 $('grid').addEventListener('click', e => { const el = e.target.closest('.sc'); if (el) openModal(el.dataset.id, el) })
 $('grid').addEventListener('keydown', e => { const el = e.target.closest('.sc'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(el.dataset.id, el) } })
 $('modal').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal() })
-addEventListener('keydown', e => { if (!$('modal').hidden && e.key === 'Escape') closeModal() })
+addEventListener('keydown', e => {
+  if ($('modal').hidden) return
+  if (e.key === 'Escape') closeModal()
+  if (e.key === 'ArrowRight') stepModal(1)
+  if (e.key === 'ArrowLeft') stepModal(-1)
+})
+$('mPrev').addEventListener('click', () => stepModal(-1))
+$('mNext').addEventListener('click', () => stepModal(1))
+// phones: swipe sideways for the next work, pull the sheet down to close it
+const sheetEl = $('modal').querySelector('.sheet')
+onSwipe(sheetEl, dir => stepModal(dir), 60)
+;(() => {
+  let y0 = null; let dy = 0
+  sheetEl.addEventListener('touchstart', e => { y0 = sheetEl.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0 }, { passive: true })
+  sheetEl.addEventListener('touchmove', e => {
+    if (y0 === null) return
+    dy = e.touches[0].clientY - y0
+    if (dy > 0 && matchMedia('(max-width: 640px)').matches) gsap.set(sheetEl, { y: dy * 0.9 })
+  }, { passive: true })
+  sheetEl.addEventListener('touchend', () => {
+    if (y0 === null) return
+    y0 = null
+    if (dy > 110 && matchMedia('(max-width: 640px)').matches) { fromCard = null; closeModal() } else if (dy > 0) gsap.to(sheetEl, { y: 0, duration: 0.4, ease: 'expo.out' })
+  })
+})()
 
 apply(false)
 requestAnimationFrame(() => moveInd(true))
+// karya.html#id opens that work straight away (linked from the CV carousel)
+if (location.hash.length > 1) {
+  const id = decodeURIComponent(location.hash.slice(1))
+  const el = $('grid').querySelector(`.sc[data-id="${CSS.escape(id)}"]`)
+  if (el) setTimeout(() => openModal(id, el), still ? 0 : 900)
+}
+
+/* mobile: quick dock, ripples, press feedback */
+initDock([
+  ['Beranda', 'home', 'index.html'],
+  ['Cari', 'search', () => { lenis ? lenis.scrollTo(0, { duration: 0.8 }) : scrollTo(0, 0); setTimeout(() => $('q').focus(), lenis ? 650 : 50) }],
+  ['Karya', 'works', '#top'],
+  ['Kontak', 'mail', 'index.html#kontak']
+], lenis, 2)
+initRipple()
+initPress('.sc')
 addEventListener('resize', () => moveInd(true))
 const words = splitWords(document.querySelector('[data-split]'))
 bindMagnets(document)

@@ -31,3 +31,11 @@ Angka statistik dihitung otomatis dari `WORKS`.
 - `src/enhance.css` : semua gaya tambahan (HUD hero, statistik, linimasa, rasi bintang, footer pegunungan)
 
 `coords` dan `timezone` di `cv.js` dipakai untuk koordinat dan jam di pojok hero.
+
+## Interaksi & mobile (pembaruan Des 2026)
+- `src/mobile.css` : lapisan baru untuk semua halaman. Kilau es di judul, tombol utama yang "bernapas", riak saat diketuk, sorotan yang mengikuti jari/kursor, dock navigasi bawah di HP, tombol kembali ke atas dengan cincin progres, dan perbaikan tata letak untuk HP kecil (320px), HP landscape, tablet, notch/safe-area iPhone.
+- `src/modules/interact.js` : dock, cincin ke atas, riak, sorotan, efek tekan, geser (swipe), dan efek miring HP (gyro, Android) untuk kristal 3D di hero.
+- Carousel karya: ketuk kartu samping untuk memilih, lempar (flick) untuk pindah cepat, berputar otomatis tiap 5 detik saat terlihat (berhenti saat disentuh/diarahkan kursor), dan tautan "Detail lengkap" ke `karya.html#id`.
+- Halaman karya: panel detail jadi bottom sheet di HP (tarik ke bawah untuk menutup), geser kiri/kanan atau tombol Sebelumnya/Berikutnya untuk pindah karya, dan `karya.html#id` langsung membuka karya itu.
+- Kartu lanyard: di HP, geser vertikal tetap menggulir halaman; seret ke samping untuk mengayun kartu.
+Tidak ada dependensi baru, jadi `node_modules` yang lama tetap bisa dipakai.

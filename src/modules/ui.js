@@ -51,7 +51,7 @@ export function initPreview () {
   let cur = 0
   const side = () => { $('side').innerHTML = tabs.map((t, i) => `<button aria-pressed="${i === cur}" data-i="${i}"><i style="background:${t[1]}"></i>${t[0]}</button>`).join('') }
   const pane = () => {
-    $('pane').innerHTML = tabs[cur][2]() + `<div class="log">Ketuk tab di kiri untuk pindah bagian</div>`
+    $('pane').innerHTML = tabs[cur][2]() + `<div class="log"><span class="h-fine">Klik tab di kiri untuk pindah bagian</span><span class="h-touch">Geser kartu ini atau ketuk tab untuk pindah bagian</span></div>`
     gsap.from('#pane > *', { y: 12, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power2.out' })
     gsap.from('#pane .meter i', { width: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06 })
   }

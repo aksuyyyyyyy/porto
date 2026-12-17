@@ -1,5 +1,7 @@
 import './style.css'
 import './enhance.css'
+import './mobile.css'
+import './portrait.css'
 import { gsap, ScrollTrigger, still, lite, initShell, initWave } from './shared.js'
 import { initPreview, renderStatic, splitWords, splitChars } from './modules/ui.js'
 import { initCarousel } from './modules/carousel.js'
@@ -7,6 +9,7 @@ import { initBadges } from './modules/badges.js'
 import { PROFILE } from './cv.js'
 import { initAtmos, initTrail, initClocks, initEyebrows, initNavSpy, initNavHide, tilt } from './modules/fx.js'
 import { initSky } from './modules/sky.js'
+import { initDock, initTopRing, initRipple, initSpot, initPress, onSwipe, initGyro } from './modules/interact.js'
 
 const $ = id => document.getElementById(id)
 
@@ -27,12 +30,14 @@ initSky($('skyWrap'))
 
 /* 3D hero, loaded as its own chunk so the page shows first */
 let hero = null
+const heroRef = { current: null }
 import('./modules/hero3d.js')
-  .then(m => { hero = m.initHero3D($('ice'), { still, lite }) })
+  .then(m => { hero = heroRef.current = m.initHero3D($('ice'), { still, lite }) })
   .catch(() => $('ice').remove())
 
 /* split headings: hero by letter, the rest by word */
 const heroChars = splitChars(document.querySelector('.hero h1'))
+heroChars.forEach((c, i) => c.style.setProperty('--i', i))
 const heads = [...document.querySelectorAll('main [data-split]')].filter(el => !el.closest('.hero')).map(el => ({ el, words: splitWords(el) }))
 $('iName').textContent = PROFILE.name
 const introWords = splitWords($('iName'))
@@ -49,11 +54,32 @@ if (still) {
 initEyebrows()
 initNavSpy()
 initNavHide()
+/* interaction layer: dock on phones, top ring on desktop, ripples, spotlights, swipe */
+initDock([
+  ['Beranda', 'home', '#top'],
+  ['Karya', 'works', '#karya'],
+  ['Jejak', 'path', '#lomba'],
+  ['Keahlian', 'star', '#keahlian'],
+  ['Kontak', 'mail', '#kontak']
+], lenis)
+initTopRing(lenis)
+initRipple()
+initSpot('.stat, .box, .win, .crow')
+initPress('.stat, .box .row, .card, .face, .crow')
+initGyro(heroRef)
+// swipe the profile window to change tab
+onSwipe($('win'), dir => {
+  const bs = [...$('side').querySelectorAll('button')]
+  const i = bs.findIndex(b => b.getAttribute('aria-pressed') === 'true')
+  const n = bs[(i + dir + bs.length) % bs.length]; n && n.click()
+  const nb = $('side').querySelectorAll('button')[(i + dir + bs.length) % bs.length]
+  nb && nb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+})
 $('toTop').addEventListener('click', () => { lenis ? lenis.scrollTo(0, { duration: 1.8 }) : scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }) })
 
 /* click the hero sky: a shockwave, the crystals spin, the snow blows away */
 $('hero').addEventListener('pointerdown', e => {
-  if (still || e.target.closest('a,button,.win')) return
+  if (still || e.target.closest('a,button,.win,.portrait')) return
   const r = $('hero').getBoundingClientRect()
   const s = document.createElement('i'); s.className = 'shock'; $('hero').appendChild(s)
   gsap.set(s, { x: e.clientX - r.left, y: e.clientY - r.top })
@@ -91,6 +117,8 @@ function heroIn (tl, at) {
     .to('.hero-fade', { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, at + 0.35)
     .from('#badge', { scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(2)' }, at + 0.1)
     .from('#win', { rotateY: -35, rotateX: 12, z: -200, duration: 1.4, ease: 'expo.out' }, at + 0.3)
+    // the photo lands last and settles onto the window, like a pass being clipped on
+    .from('#portrait', { y: -70, scale: 1.15, opacity: 0, duration: 1.1, ease: 'back.out(1.6)' }, at + 0.75)
 }
 
 function run () {
@@ -128,6 +156,7 @@ function run () {
     // explicit start values: a reload halfway down the page must not freeze the hero at opacity 0
     .fromTo('.hero-copy', { yPercent: 0, opacity: 1 }, { yPercent: -30, opacity: 0, ease: 'none', immediateRender: false }, 0)
     .fromTo('#win', { yPercent: 0, scale: 1, opacity: 1 }, { yPercent: -12, scale: 0.92, opacity: 0.2, ease: 'none', immediateRender: false }, 0)
+    .fromTo('#portrait', { yPercent: 0, opacity: 1 }, { yPercent: -40, opacity: 0, ease: 'none', immediateRender: false }, 0)
 
   /* headings rise word by word */
   heads.forEach(({ el, words }) => {
@@ -166,7 +195,7 @@ function run () {
 
   /* horizontal reel on wide screens */
   const mm = gsap.matchMedia()
-  mm.add('(min-width: 801px)', () => {
+  mm.add('(min-width: 801px) and (min-height: 560px)', () => {
     const track = $('hzTrack')
     const dist = () => track.scrollWidth - innerWidth
     // refreshPriority: measure the pin first so every trigger below it accounts for its length
@@ -206,7 +235,7 @@ function run () {
       if (win) gsap.from(win, { scale: 0.4, opacity: 0, ease: 'back.out(3)', duration: 0.8, scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 55%', toggleActions: 'play none none reverse' } })
     })
   })
-  mm.add('(max-width: 800px)', () => {
+  mm.add('(max-width: 800px), (max-height: 559px)', () => {
     gsap.utils.toArray('.step').forEach(p => gsap.from(p, { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 85%' } }))
   })
 

@@ -192,4 +192,4 @@ html.lite .card{-webkit-box-reflect:none}
 
 @media (prefers-reduced-motion:reduce){.aurora i,.grain,.hud-scan,.foot-aurora,.shoot{animation:none!important}}
 /* category badges stay readable over bright cover art */
-.sc .top .bdg{background:rgba(10,15,22,.72)!important;backdrop-filter:blur(6px)}
+.sc .top .bdg{background:rgba(10,15,22,.72)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

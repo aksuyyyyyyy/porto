@@ -1,0 +1,204 @@
+/* ===== Interaction + mobile layer =====
+   Same palette and type (night, glacier, ice, coral; Archivo + Figtree).
+   Adds: nav links, mobile dock, top ring, ripples, touch spotlights, ice sheen,
+   and the fixes that make every page hold up on any phone or tablet. */
+
+/* ---------- base fixes for every browser ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+/* fixed layers (aurora, grain) poke past the edges; clip them at the root so phones never zoom out */
+html{overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+img,svg,canvas,video{max-width:100%}
+.hero{min-height:100vh;min-height:100svh}
+.hz-track{height:100vh;height:100svh}
+a,button,[role=button],.chip,.node,.sc,.card{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+
+/* ---------- nav: links + call to action ---------- */
+.nav{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.logo-mark{width:26px;height:26px;border-radius:8px;flex:none;background:conic-gradient(from 210deg,var(--ice),#f6fcff,var(--ice),var(--coral),var(--ice));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate .8s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .logo-mark{rotate:60deg}
+.links{gap:clamp(16px,2.2vw,30px)}
+.links a{position:relative;font-size:15px;padding:6px 0}
+.nav-cta{min-height:38px;padding:0 16px;font-size:14px}
+.links + .nav-cta{margin-left:6px}
+@media(max-width:720px){.nav-cta,.links + .nav-cta{margin-left:auto;min-height:36px;padding:0 14px}}
+.rack-hint{position:relative;z-index:3}
+@media(max-width:340px){.nav-cta{display:none}}
+
+/* ---------- ice sheen on gradient headings ---------- */
+.ice{background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),linear-gradient(180deg,#f6fcff 25%,var(--ice));background-size:280% 100%,100% 100%;background-repeat:no-repeat;background-position:130% 0,0 0;-webkit-background-clip:text;background-clip:text;animation:sheen 7s cubic-bezier(.6,0,.3,1) infinite;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes sheen{0%,62%{background-position:130% 0,0 0}100%{background-position:-30% 0,0 0}}
+.hero h1 .ice{filter:drop-shadow(0 0 28px rgba(158,227,255,.28))}
+html.lite .ice{animation:none}
+
+/* primary button breathes a soft glacier glow */
+.btn.pri{box-shadow:0 0 0 0 rgba(158,227,255,.45);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 7px rgba(158,227,255,0),0 10px 36px -10px rgba(158,227,255,.55)}}
+.nav-cta.btn.pri{animation:none}
+
+/* ---------- ripple ---------- */
+.has-ripple{overflow:hidden;isolation:isolate}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(227,244,255,.38),rgba(158,227,255,.12) 60%,transparent);transform:scale(0);animation:ripple .65s cubic-bezier(.2,.8,.2,1) forwards;z-index:0}
+.btn.pri .ripple,.node.on .ripple{background:radial-gradient(closest-side,rgba(6,18,28,.25),transparent)}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ---------- spotlight that follows the pointer or a finger ---------- */
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,-40%),rgba(158,227,255,.13),transparent 65%);opacity:0;transition:opacity .35s}
+.spot:hover::after,.spot.lit::after{opacity:1}
+.crow.spot::after{inset:0 -12px;border-radius:12px}
+.stat.spot::after{display:block}
+
+/* ---------- press feedback on touch ---------- */
+.pressed{scale:.975}
+
+/* ---------- back to top ring (desktop) ---------- */
+.top-ring{all:unset;position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:rgba(14,22,33,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 40px -18px #000;opacity:0;translate:0 20px;scale:.8;pointer-events:none;transition:opacity .35s,translate .5s cubic-bezier(.3,1.5,.5,1),scale .5s cubic-bezier(.3,1.5,.5,1),background .3s}
+.top-ring.show{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.top-ring:hover{background:rgba(158,227,255,.16)}
+.top-ring > svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.top-ring circle{fill:none;stroke-width:2.2}
+.tr-bg{stroke:rgba(170,215,245,.14)}
+.tr-fg{stroke:var(--ice);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px var(--ice))}
+.top-ring > svg:last-child{width:20px;height:20px;transition:translate .3s}
+.top-ring:hover > svg:last-child{translate:0 -3px}
+.top-ring:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* ---------- mobile dock ---------- */
+.dock{display:none}
+@media(max-width:900px),(pointer:coarse) and (max-width:1100px){
+  .top-ring{display:none}
+  .dock{position:fixed;left:50%;bottom:max(12px,calc(env(safe-area-inset-bottom) + 6px));z-index:60;display:flex;gap:2px;padding:6px;border-radius:22px;translate:-50% 0;width:min(440px,calc(100% - 24px));background:rgba(12,19,29,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--line);box-shadow:0 20px 50px -18px #000,inset 0 1px 0 rgba(227,244,255,.06);transition:translate .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+  .dock.tuck{translate:-50% calc(100% + 30px);opacity:0}
+  .dock-ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:16px;background:linear-gradient(160deg,rgba(158,227,255,.22),rgba(158,227,255,.08));border:1px solid rgba(158,227,255,.35);box-shadow:0 0 24px -6px rgba(158,227,255,.6);opacity:0;pointer-events:none}
+  .dock-i{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:16px;color:var(--mute);text-decoration:none;font:600 11px Figtree;letter-spacing:.02em;transition:color .3s}
+  .dock-i svg{width:22px;height:22px;transition:translate .4s cubic-bezier(.3,1.6,.5,1),scale .4s cubic-bezier(.3,1.6,.5,1)}
+  .dock-i.on{color:var(--ink)}
+  .dock-i.on svg{color:var(--ice);translate:0 -1px;scale:1.08;filter:drop-shadow(0 0 6px rgba(158,227,255,.7))}
+  .dock-i:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  html.lite .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,19,29,.96)}
+  html.modal-open .dock{opacity:0;pointer-events:none}
+}
+@media(max-width:360px){.dock-i span{font-size:10px}.dock-i svg{width:20px;height:20px}}
+
+/* ---------- touch vs mouse hints ---------- */
+.h-touch{display:none}
+@media(pointer:coarse){.h-fine{display:none}.h-touch{display:inline}}
+
+/* hover-only effects should not stick after a tap */
+@media(hover:none){
+  .box .row:hover{translate:none}.box .row:hover i{rotate:0deg;scale:1}
+  .crow:hover::before{transform:scaleX(0)}.crow:hover .v{translate:none}
+  .btn:not(.drip):hover::before{transform:translateX(-120%)}
+  .b-flip:hover{rotate:0deg;scale:1}
+}
+
+/* ---------- carousel extras ---------- */
+.sel-more{margin-left:10px}
+.stage .card:not(.front){cursor:pointer}
+
+/* ---------- lanyards: let vertical swipes scroll the page on phones ---------- */
+@media(pointer:coarse){.badge3d{touch-action:pan-y}}
+
+/* ---------- tablets ---------- */
+@media(max-width:1024px){
+  .hero h1{font-size:clamp(40px,8vw,84px)}
+}
+
+/* ---------- phones ---------- */
+@media(max-width:720px){
+  .band{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .hero{padding:96px max(18px,env(safe-area-inset-left)) 40px;justify-content:flex-start}
+  .hero-in{gap:30px}
+  .hero h1{font-size:clamp(38px,11.5vw,64px)}
+  .badge{font-size:13px;margin-bottom:16px}
+  .cta{margin-top:22px}
+  .cta .btn{flex:1 1 140px}
+  .win{border-radius:16px}
+  .app{min-height:0}
+  .pane{padding:16px}
+  .side{scrollbar-width:none;scroll-snap-type:x mandatory}
+  .side::-webkit-scrollbar{display:none}
+  .side button{min-height:40px;box-sizing:border-box;scroll-snap-align:start}
+  .side button[aria-pressed=true]::after{left:10px;right:10px;top:auto;bottom:-6px;width:auto;height:2px}
+  .opt{flex-wrap:wrap}
+  .opt span{text-align:left}
+  .marquee{padding:10px 0}
+  .stat-grid{gap:12px}
+  .stat{padding:16px 16px 20px;border-radius:18px}
+  .stat b{font-size:clamp(36px,11vw,52px)}
+  .stat > span{font-size:14px}
+  .dial{width:38px;height:38px}
+  .whead{margin-bottom:8px}
+  .arrows{margin-top:12px}
+  .node{width:40px;height:40px;font-size:12px}
+  .track{height:100px}
+  .sel-title{font-size:clamp(30px,9vw,44px)}
+  .feat span{font-size:13px;padding:6px 11px}
+  .step-n{font-size:clamp(72px,24vw,100px)}
+  .face{height:150px}
+  .hz-panel,.hz-intro{padding:0 max(18px,env(safe-area-inset-left))}
+  .sky-leg{left:14px;top:12px}
+  .box{border-radius:18px;padding:6px}
+  .box header{padding:14px}
+  .box h3{font-size:20px}
+  .row{padding:14px}
+  .crow{gap:6px 14px;padding:14px 0}
+  .crow .k{width:auto;flex-basis:100%;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .crow .btn.sm{min-height:40px}
+  .btn.big{width:100%}
+  .rack{height:clamp(470px,128vw,600px)}
+  .foot-row{flex-direction:column;align-items:flex-start;gap:12px}
+  .foot-row .lite-t,.foot-row .totop{min-height:44px}
+}
+
+/* ---------- small phones (iPhone SE, Galaxy A-series mini, 320px) ---------- */
+@media(max-width:380px){
+  .hero h1{font-size:clamp(34px,11vw,44px)}
+  .stat-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .stat{padding:14px 12px 18px}
+  .stat-top{font-size:10px;letter-spacing:.14em}
+  .eyebrow{letter-spacing:.18em;font-size:11px}
+  .lead{font-size:16px}
+  .cta .btn{flex-basis:100%}
+}
+
+/* ---------- landscape phones: short screens ---------- */
+@media(max-height:559px) and (orientation:landscape){
+  .hero{min-height:auto;padding-top:84px;padding-bottom:40px}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .app{min-height:0}
+  .hero h1{font-size:clamp(32px,6vw,52px)}
+  .scroll-hint,.hud-l,.hud-r,.hud-scan{display:none}
+  .hz-track{flex-direction:column;width:auto;height:auto;padding:60px 0}
+  .hz-panel,.hz-intro{width:auto;margin-bottom:36px}
+  .hz-rail,.hz-bg{display:none}
+  .hz-panel.step{align-self:auto}
+  .rail-date{position:static;align-self:flex-start;display:inline-block;margin-bottom:4px;padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+  .dock{width:min(420px,calc(100% - 24px))}
+  .dock-i{min-height:44px}.dock-i span{display:none}
+}
+
+/* ---------- karya page ---------- */
+.inner .grab{display:none}
+.inner .m-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
+.inner .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.inner .pressed.sc{scale:.98}
+@media(max-width:640px){
+  .inner .modal{place-items:end center;padding:0}
+  .inner .sheet{width:100%;max-height:min(90svh,calc(100vh - 40px));border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .inner .grab{display:block;position:sticky;top:0;z-index:5;height:22px;margin-bottom:-22px;pointer-events:none}
+  .inner .grab::before{content:"";position:absolute;left:50%;top:8px;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:rgba(227,244,255,.45)}
+  .inner .m-nav .btn{flex:1}
+  .inner .m-nav .small{flex:none}
+  .inner .tools{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .inner .chips{scrollbar-width:none}
+  .inner .chips::-webkit-scrollbar{display:none}
+  .inner .chip{min-height:42px}
+}
+
+@media(prefers-reduced-motion:reduce){.ice,.btn.pri{animation:none!important}.ripple{display:none}}

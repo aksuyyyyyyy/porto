@@ -28,7 +28,7 @@ export function initBadges (rack) {
       front: `<div class="b-face b-front pass p1">
           <div class="b-slot"></div>
           <div class="b-top"><small>${esc(campus)}</small><span class="chip">Mahasiswa</span></div>
-          <div class="avatar">${esc(ini)}</div>
+          <div class="avatar">${P.avatar ? `<img src="${esc(P.avatar)}" alt="" width="144" height="144" draggable="false">` : esc(ini)}</div>
           <h3 class="pname">${esc(P.name)}</h3>
           <ul class="plist"><li>${val(P.program, 'isi prodi')}</li><li>Angkatan ${val(P.yearIn, 'isi tahun')}</li></ul>
           <a class="btn" href="#karya" data-scroll>Lihat karya</a>

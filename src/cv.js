@@ -6,6 +6,7 @@
 export const PROFILE = {
   name: 'Aksama Widi Nugraha',
   short: 'Aksa',
+  avatar: './aksa-wajah.jpg',   // foto kecil di kartu pass (kosongkan '' untuk inisial)
   roles: ['Pengembang AI & Web', 'Desain Kreatif & Motion', 'Organisasi & Logistik'],
   intro: 'Mahasiswa Teknik Komputer Telkom University yang mengembangkan proyek AI dan web, aktif di organisasi kampus, serta berkompetisi di bidang teknologi dan fintech.',
   campus: 'Telkom University',

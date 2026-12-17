@@ -20,12 +20,44 @@ export function initCarousel () {
   const go = v => { target = clamp(v); gsap.to(st, { pos: target, duration: 0.9, ease: 'expo.out', overwrite: 'auto' }) }
 
   $('track').addEventListener('click', e => { const b = e.target.closest('.node'); if (b) go(+b.dataset.i) })
-  $('prev').onclick = () => go(Math.round(target) - 1)
-  $('next').onclick = () => go(Math.round(target) + 1)
+  $('prev').onclick = () => { idle = 0; go(Math.round(target) - 1) }
+  $('next').onclick = () => { idle = 0; go(Math.round(target) + 1) }
   stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { go(Math.round(target) - 1); e.preventDefault() } if (e.key === 'ArrowRight') { go(Math.round(target) + 1); e.preventDefault() } })
-  stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, p: st.pos }; stage.setPointerCapture(e.pointerId); gsap.killTweensOf(st, 'pos') })
-  stage.addEventListener('pointermove', e => { if (!drag) return; st.pos = Math.max(-0.4, Math.min(N - 0.6, drag.p - (e.clientX - drag.x) / (stage.clientWidth * 0.28))); target = st.pos })
-  stage.addEventListener('pointerup', () => { if (drag) { drag = null; go(Math.round(st.pos)) } })
+  // drag with a flick: a quick swipe carries on to the next card; a tap on a side card brings it forward
+  stage.addEventListener('pointerdown', e => { idle = 0; drag = { x: e.clientX, p: st.pos, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: 0 }; stage.setPointerCapture(e.pointerId); gsap.killTweensOf(st, 'pos') })
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return
+    const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x))
+    st.pos = Math.max(-0.4, Math.min(N - 0.6, drag.p - (e.clientX - drag.x) / (stage.clientWidth * 0.28))); target = st.pos
+  })
+  const release = e => {
+    if (!drag) return
+    const d = drag; drag = null
+    if (d.moved < 6 && e && e.type === 'pointerup') {
+      const c = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('card'))
+      const i = cards.indexOf(c)
+      if (i > -1) { go(i); return }
+    }
+    const flick = Math.abs(d.v) > 0.45 ? -Math.sign(d.v) * 0.6 : 0
+    go(Math.round(st.pos + flick))
+  }
+  stage.addEventListener('pointerup', release)
+  stage.addEventListener('pointercancel', release)
+  stage.addEventListener('lostpointercapture', release)
+
+  // gentle autoplay while the carousel is on screen and nobody is touching it
+  let idle = 0; let onScreen = false
+  new IntersectionObserver(([en]) => { onScreen = en.isIntersecting }, { threshold: 0.5 }).observe(stage)
+  ;['pointerenter', 'focusin', 'wheel'].forEach(ev => stage.addEventListener(ev, () => { idle = 0 }, { passive: true }))
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') stage.dataset.hover = '1' })
+  stage.addEventListener('pointerleave', () => { delete stage.dataset.hover })
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!onScreen || drag || stage.dataset.hover || document.hidden || st.spread < 1) { idle = 0; return }
+      if (++idle >= 5) { idle = 0; const n = Math.round(target) + 1; go(n > N - 1 ? 0 : n) }
+    }, 1000)
+  }
   stage.addEventListener('wheel', e => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
     e.preventDefault(); gsap.killTweensOf(st, 'pos'); st.pos = clamp(st.pos + e.deltaX / 300); target = st.pos
@@ -44,7 +76,7 @@ export function initCarousel () {
     gsap.from(words, { yPercent: 110, duration: 0.6, stagger: 0.06, ease: 'power3.out' })
     $('selD').textContent = w.d
     $('selF').innerHTML = w.tools.map(f => `<span>${esc(f)}</span>`).join('')
-    $('selR').innerHTML = 'Hasil ' + val(w.result, 'isi hasil')
+    $('selR').innerHTML = 'Hasil ' + val(w.result, 'isi hasil') + ` <a class="inline sel-more" href="karya.html#${encodeURIComponent(w.id)}">Detail lengkap ↗</a>`
     gsap.from('#selF span, #selD, #selE, #selR', { y: 14, opacity: 0, stagger: 0.05, duration: 0.45, ease: 'power2.out' })
     nodes.forEach((n, j) => n.classList.toggle('on', j === i))
     gsap.fromTo(cards[i], { '--sh': '-120%' }, { '--sh': '120%', duration: 0.9, ease: 'power2.inOut' })

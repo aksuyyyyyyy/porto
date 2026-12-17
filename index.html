@@ -2,20 +2,36 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   <title>Aksama Widi Nugraha · CV</title>
   <meta name="description" content="CV Aksama Widi Nugraha, mahasiswa Teknik Komputer Telkom University: proyek AI dan web, kompetisi, dan organisasi.">
-  <meta name="theme-color" content="#0a0f16">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preload" as="image" href="./aksa-foto.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* critical: shown before the main CSS arrives, so a refresh never flashes white or a giant icon */
+    html,body{margin:0;background:#0a0f16;color:#e3f4ff;color-scheme:dark}
+    :where(svg:not([width])){width:1.2em;height:1.2em}
+    :where(.intro){position:fixed;inset:0;z-index:100;background:#070b11;color:#9ee3ff}
+    :where(.intro svg){width:84px;height:84px}
+    :where(.intro svg path){stroke-dasharray:200;stroke-dashoffset:200}
+    :where(.i-foot){display:none}
+    :where(.intro .i-mid){position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+    :where(.ring,.glow,.toast){opacity:0}
+    :where(.portrait img){display:block;width:100%;height:auto}
+  </style>
 </head>
 <body data-page="home">
   <div class="intro" id="intro" aria-hidden="true">
     <div class="i-panel i-top"></div><div class="i-panel i-bot"></div>
     <div class="i-mid">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3M4.7 9.5l4 .8M4.7 9.5l1.2 3.9M27.3 22.5l-4-.8M27.3 22.5l-1.2-3.9M4.7 22.5l1.2-3.9M4.7 22.5l4-.8M27.3 9.5l-4 .8M27.3 9.5l-1.2 3.9"/></svg>
+      <svg viewBox="0 0 32 32" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 3l-3 3m3-3 3 3M16 29l-3-3m3 3 3-3M4.7 9.5l4 .8M4.7 9.5l1.2 3.9M27.3 22.5l-4-.8M27.3 22.5l-1.2-3.9M4.7 22.5l1.2-3.9M4.7 22.5l4-.8M27.3 9.5l-4 .8M27.3 9.5l-1.2 3.9"/></svg>
       <div class="i-name" id="iName"></div>
     </div>
     <div class="i-foot"><span class="i-num"><span id="iNum">0</span>%</span><div class="i-line"><i id="iLine"></i></div><span>Memuat CV</span></div>
@@ -24,7 +40,14 @@
   <div class="glow" id="cglow" aria-hidden="true"></div>
 
   <nav class="nav">
-    <a class="logo" href="#top" data-scroll>Aksa</a>
+    <a class="logo" href="#top" data-scroll><span class="logo-mark" aria-hidden="true"></span>Aksa</a>
+    <div class="links">
+      <a href="#karya" data-scroll>Karya</a>
+      <a href="#lomba" data-scroll>Pengalaman</a>
+      <a href="#keahlian" data-scroll>Keahlian</a>
+      <a href="#kontak" data-scroll>Kontak</a>
+    </div>
+    <a class="btn sm pri nav-cta magnet" href="#kontak" data-scroll>Hubungi <span aria-hidden="true">↗</span></a>
     <div class="progress" id="progress"></div>
   </nav>
 
@@ -47,9 +70,21 @@
           </div>
           <p class="small hero-fade" id="heroRoles"></p>
         </div>
-        <div class="win hero-fade edge live" id="win" aria-label="Kartu profil interaktif">
-          <div class="bar"><b></b><b></b><b></b><span>aksa · profil</span><em>Live</em></div>
-          <div class="app"><div class="side" id="side"></div><div class="pane" id="pane"></div></div>
+        <div class="hero-side">
+          <div class="win hero-fade edge live" id="win" aria-label="Kartu profil interaktif">
+            <div class="bar"><b></b><b></b><b></b><span>aksa · profil</span><em>Live</em></div>
+            <div class="app"><div class="side" id="side"></div><div class="pane" id="pane"></div></div>
+          </div>
+          <figure class="portrait" id="portrait">
+            <span class="pt-clip" aria-hidden="true"></span>
+            <div class="pt-img">
+              <picture>
+                <source srcset="./aksa-foto.webp" type="image/webp">
+                <img src="./aksa-foto.jpg" width="720" height="960" alt="Aksama Widi Nugraha tersenyum memegang piala HackNusa 2026" fetchpriority="high" decoding="async">
+              </picture>
+            </div>
+            <figcaption><span>HackNusa 2026</span><b>Juara 2</b></figcaption>
+          </figure>
         </div>
       </div>
       <div class="scroll-hint hero-fade"><span></span>Scroll</div>

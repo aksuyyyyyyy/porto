@@ -1,0 +1,61 @@
+/* ===== hero portrait =====
+   A crew photo clipped onto the profile window, like the ID passes further down.
+   Desktop: hangs off the window's lower-left corner, over the empty part of the tab list.
+   Phones: tucked beside the name. Tilt lives in `rotate` so GSAP's transform never fights it. */
+.hero-side{position:relative}
+.portrait{
+  --pw:clamp(150px,13vw,192px);
+  position:absolute;z-index:4;left:-64px;bottom:-148px;width:var(--pw);margin:0;
+  padding:6px 6px 0;border-radius:16px;rotate:-6deg;
+  background:linear-gradient(165deg,rgba(227,244,255,.17),rgba(158,227,255,.05) 60%,rgba(255,138,107,.06));
+  border:1px solid rgba(170,215,245,.3);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 34px 60px -26px #000,0 0 0 6px rgba(158,227,255,.04),0 0 46px -14px rgba(158,227,255,.35);
+  transition:rotate .6s cubic-bezier(.3,1.5,.5,1),scale .6s cubic-bezier(.3,1.5,.5,1),box-shadow .4s
+}
+.pt-clip{position:absolute;left:50%;top:-7px;width:40px;height:12px;margin-left:-20px;border-radius:6px;background:linear-gradient(#e6f4fd,#8aa6ba 55%,#5d7587);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8);z-index:2}
+.pt-clip::after{content:"";position:absolute;left:9px;right:9px;top:4px;height:3px;border-radius:3px;background:rgba(10,15,22,.55)}
+.pt-img{position:relative;aspect-ratio:3/4;border-radius:11px;overflow:hidden;background:#111a25}
+.pt-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.94) contrast(1.04)}
+/* frost: a cold sheen from the top corner and a soft inner rim, so the photo reads as behind glass */
+.pt-img::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(205deg,rgba(227,244,255,.22),transparent 34%),linear-gradient(transparent 62%,rgba(10,15,22,.38));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 24px rgba(158,227,255,.12)}
+.portrait figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 3px 9px;font:600 12px/1.2 Figtree;color:var(--mute);white-space:nowrap}
+.portrait figcaption b{font-weight:700;color:var(--gold)}
+.portrait figcaption b::before{content:"★ "}
+@media(hover:hover) and (pointer:fine){
+  .portrait:hover{rotate:-1.5deg;scale:1.04;box-shadow:0 40px 70px -26px #000,0 0 0 6px rgba(158,227,255,.06),0 0 60px -10px rgba(158,227,255,.5)}
+}
+/* room under the window so the hanging photo never reaches the scroll hint */
+@media(min-width:901px){.hero-side{margin-bottom:124px}}
+html.lite .portrait{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,31,45,.96)}
+
+/* tablets and phones: one column, photo beside the name */
+@media(max-width:900px){
+  .hero-side{position:static}
+  .portrait{--pw:clamp(96px,24vw,168px);left:auto;right:2px;bottom:auto;top:62px;rotate:5deg;padding:5px 5px 0;border-radius:14px}
+  .pt-img{border-radius:10px}
+  .portrait figcaption{flex-direction:column;align-items:flex-start;gap:2px;padding:6px 3px 7px;font-size:11px}
+}
+@media(max-width:900px){.hero-copy h1{padding-right:calc(clamp(96px,24vw,168px) + 12px)}}
+/* phones: the caption becomes a small chip on the photo, so the card stays clear of the buttons */
+@media(max-width:720px){
+  .portrait{top:54px;padding-bottom:5px}
+  .portrait figcaption{position:absolute;left:11px;bottom:11px;padding:3px 7px;border-radius:99px;background:rgba(10,15,22,.72);font-size:10px}
+  .portrait figcaption span{display:none}
+}
+@media(max-width:380px){
+  .portrait{--pw:82px;top:50px}
+  .hero-copy h1{padding-right:94px}
+}
+/* short desktop screens: the hanging photo takes the scroll hint's place */
+@media(min-width:901px) and (max-height:780px){.scroll-hint{display:none}}
+/* landscape phones: two short columns, photo at the end of the name column */
+@media(max-height:559px) and (orientation:landscape){
+  .portrait{--pw:92px;top:0;right:calc(50% + 14px)}
+}
+
+/* pass avatar: the same face, cropped square */
+.avatar:has(img){overflow:hidden;padding:0;background:#111a25;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}

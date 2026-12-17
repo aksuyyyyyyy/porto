@@ -124,6 +124,8 @@ export function initHero3D (canvas, { still, lite }) {
 
   return {
     setScroll (v) { scrollP = v; if (still) render() },
-    impulse () { spinV += 0.11; pulse = 1; blast = 1 }
+    impulse () { spinV += 0.11; pulse = 1; blast = 1 },
+    // device tilt on phones moves the crystals like the pointer does
+    tilt (x, y) { ptr.tx = x; ptr.ty = y; ptr.cx = x; ptr.cy = y }
   }
 }
