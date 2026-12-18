@@ -319,6 +319,12 @@ html.lite .b-holo,html.lite .b-glare{display:none}
 .crow:hover .v{translate:8px 0}
 .crow .v::after{content:" ↗";opacity:0;transition:opacity .3s}
 .crow:hover .v::after{opacity:1}
+/* contact icons + clean link labels */
+.crow .k{display:inline-flex;align-items:center;gap:9px}
+.crow .ci{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:color .3s,opacity .3s}
+.crow:hover .ci{color:var(--ice);opacity:1}
+.crow .v.ext::after{opacity:.45;color:var(--mute)}
+.crow:hover .v.ext::after{opacity:1;color:inherit}
 /* footer wave */
 .giant span{will-change:transform}
 /* page transition */

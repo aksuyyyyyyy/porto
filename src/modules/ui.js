@@ -99,8 +99,27 @@ export function renderStatic () {
   // contact
   $('looking').innerHTML = P.lookingFor ? `Sedang mencari ${esc(P.lookingFor)}.` : `Terbuka untuk kolaborasi lomba, riset, dan magang. ${val('', 'Tulis peluang yang kamu cari di cv.js')}`
   const C = P.contact
-  const items = [['Email', C.email, C.email ? 'mailto:' + C.email : ''], ['Telepon', C.phone, C.phone ? 'tel:' + C.phone : ''], ['LinkedIn', C.linkedin, C.linkedin], ['GitHub', C.github, C.github], ['Instagram', C.instagram, C.instagram]]
-  $('contactList').innerHTML = items.map(([k, v, href]) => `<div class="crow"><span class="k">${k}</span>${v ? `<a href="${esc(href)}" class="v">${esc(v.replace(/^https?:\/\//, ''))}</a>` : val('', 'isi ' + k.toLowerCase() + ' di cv.js')}${k === 'Email' && v ? '<button class="btn sm" id="copyMail">Salin</button>' : ''}</div>`).join('')
+  const L = C.labels || {}
+  const handle = u => '@' + (u || '').replace(/\/+$/, '').split('/').pop()
+  const ico = {
+    Email: '<path d="M3 6.5h18v11H3z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+    Telepon: '<path d="M6.6 3.5h3l1.4 4.2-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4.2 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
+    LinkedIn: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/>',
+    GitHub: '<path d="M9 19c-4 1.3-4-2-5.6-2.5M14.6 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.2 2.6 5.2 2.9 5.2 2.9a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 3.8 9.3c0 4.7 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/>',
+    Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17.2 6.8v.1"/>'
+  }
+  const items = [
+    ['Email', C.email, C.email ? 'mailto:' + C.email : '', C.email],
+    ['Telepon', C.phone, C.phone ? 'tel:' + C.phone : '', C.phone],
+    ['LinkedIn', C.linkedin, C.linkedin, L.linkedin || (C.linkedin || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')],
+    ['GitHub', C.github, C.github, L.github || handle(C.github)],
+    ['Instagram', C.instagram, C.instagram, L.instagram || handle(C.instagram)]
+  ]
+  $('contactList').innerHTML = items.map(([k, v, href, label]) => {
+    const ext = /^https?:/.test(href || '')
+    const icon = `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`
+    return `<div class="crow"><span class="k">${icon}${k}</span>${v ? `<a href="${esc(href)}" class="v${ext ? ' ext' : ''}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>` : val('', 'isi ' + k.toLowerCase() + ' di cv.js')}${k === 'Email' && v ? '<button class="btn sm" id="copyMail">Salin</button>' : ''}</div>`
+  }).join('')
   if (C.email) $('contactList').insertAdjacentHTML('afterend', `<a class="btn pri big magnet rv" href="mailto:${esc(C.email)}">Kirim email <span>↗</span></a>`)
   $('hudCoords').textContent = P.coords || ''
   $('hudCity').textContent = P.city || ''

@@ -22,7 +22,13 @@ export const PROFILE = {
     phone: '+6281216363405',
     linkedin: 'https://www.linkedin.com/in/aksama-nugraha-2802ab326/',     // url lengkap
     github: 'https://github.com/aksuyyyyyyy',       // url lengkap
-    instagram: 'https://www.instagram.com/aksawest/'     // url lengkap
+    instagram: 'https://www.instagram.com/aksawest/',     // url lengkap
+    // teks yang tampil untuk link (kosongkan = otomatis dari url)
+    labels: {
+      linkedin: 'Aksama Nugraha',
+      github: '@aksuyyyyyyy',
+      instagram: '@aksawest'
+    }
   }
 }
 
