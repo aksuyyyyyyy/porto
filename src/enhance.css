@@ -142,6 +142,8 @@ html.lite .card{-webkit-box-reflect:none}
 .sky.hl .lk:not(.on){opacity:.08}
 .sky .lk.on{opacity:1;stroke-width:2.2}
 .sky .nd.on .mn-t{fill:var(--ink)}
+/* phones: the sky is drawn smaller, so lines get a little heavier */
+.sky.nw .lk{stroke-width:1.6;opacity:.6}.sky.nw .lk.mn{stroke-width:1.2;opacity:.5}
 .sky-leg{position:absolute;left:20px;top:18px;display:flex;gap:16px;font:600 12px Figtree;color:var(--mute)}
 .sky-leg span{display:inline-flex;align-items:center;gap:7px}
 .sky-leg i{width:8px;height:8px;border-radius:50%}
