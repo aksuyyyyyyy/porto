@@ -36,7 +36,8 @@ function layout (narrow) {
       const [name, level] = parse(r[1])
       let x, y, sign
       if (narrow) {
-        x = j % 2 ? 420 : 180; y = 150 + j * 136 + gi * 40; sign = 0; j++
+        // phones: a compact two-column zig-zag, each group in its own block
+        x = ri % 2 ? 440 : 160; y = 110 + Math.floor(ri / 2) * 130 + (ri % 2) * 55 + gi * 290; sign = 0; j++
       } else {
         sign = (ri + gi) % 2 ? 1 : -1
         x = n === 1 ? (x0 + x1) / 2 : x0 + (ri / (n - 1)) * (x1 - x0)
@@ -48,7 +49,7 @@ function layout (narrow) {
       const mins = minorsOf(r[2])
       mins.forEach((m, k) => {
         let a; let rad
-        if (narrow) { a = (x < 300 ? 180 : 0) + (k - (mins.length - 1) / 2) * 40; rad = 48 } else { a = (sign < 0 ? -90 : 90) + (k - (mins.length - 1) / 2) * 42; rad = 92 }
+        if (narrow) { a = -90 + (k - (mins.length - 1) / 2) * 30; rad = 40 } else { a = (sign < 0 ? -90 : 90) + (k - (mins.length - 1) / 2) * 42; rad = 92 }
         const t = a * Math.PI / 180
         const mn = { id: `${gi}-${ri}-${k}`, x: +(x + Math.cos(t) * rad).toFixed(1), y: +(y + Math.sin(t) * rad).toFixed(1), cos: Math.cos(t), sin: Math.sin(t), name: m, col: g.col, p: major.id }
         nodes.push(mn); links.push([major, mn, 'mn'])
@@ -59,13 +60,25 @@ function layout (narrow) {
   const lastTech = nodes.filter(n => n.major && n.g === 0).pop()
   const firstWrite = nodes.find(n => n.major && n.g === 1)
   if (lastTech && firstWrite) links.push([lastTech, firstWrite, 'br'])
-  if (narrow) VH = Math.max(...nodes.map(n => n.y)) + 110
+  if (narrow) VH = Math.max(...nodes.map(n => n.y)) + 100
   return { VW, VH, nodes, links, narrow }
+}
+
+// split a name at the space nearest its middle
+const wrap2 = t => {
+  const mid = t.length / 2; let best = -1
+  for (let i = 0; i < t.length; i++) if (t[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i
+  return best < 0 ? [t] : [t.slice(0, best), t.slice(best + 1)]
 }
 
 function label (n, narrow) {
   if (n.major) {
-    if (narrow) return `<text class="lb" y="44" text-anchor="middle" style="font-size:26px">${esc(n.name)}</text>${n.level ? `<text class="lv" y="70" text-anchor="middle" style="font-size:15px">${esc(n.level.toUpperCase())}</text>` : ''}`
+    if (narrow) {
+      // long names wrap to two lines so the two columns never collide
+      const lines = n.name.length > 16 ? wrap2(n.name) : [n.name]
+      const t = lines.map((l, i) => `<text class="lb" y="${38 + i * 27}" text-anchor="middle" style="font-size:24px">${esc(l)}</text>`).join('')
+      return t + (n.level ? `<text class="lv" y="${38 + lines.length * 27 - 3}" text-anchor="middle" style="font-size:14px">${esc(n.level.toUpperCase())}</text>` : '')
+    }
     const top = n.sign < 0
     return `<text class="lb" y="${top ? 34 : -40}" text-anchor="middle">${esc(n.name)}</text>${n.level ? `<text class="lv" y="${top ? 51 : -23}" text-anchor="middle">${esc(n.level.toUpperCase())}</text>` : ''}`
   }
@@ -93,7 +106,7 @@ export function initSky (wrap) {
     mode = m; L = layout(narrow)
     const r = rng(11)
     let stars = ''
-    for (let i = 0; i < (narrow ? 90 : 150); i++) stars += `<circle class="st" cx="${(r() * L.VW).toFixed(1)}" cy="${(r() * L.VH).toFixed(1)}" r="${(r() * 1.1 + 0.35).toFixed(2)}" style="animation-delay:${(r() * 4).toFixed(2)}s;animation-duration:${(2 + r() * 3).toFixed(2)}s"/>`
+    for (let i = 0; i < (narrow ? 70 : 150); i++) stars += `<circle class="st" cx="${(r() * L.VW).toFixed(1)}" cy="${(r() * L.VH).toFixed(1)}" r="${(r() * 1.1 + 0.35).toFixed(2)}" style="animation-delay:${(r() * 4).toFixed(2)}s;animation-duration:${(2 + r() * 3).toFixed(2)}s"/>`
     const br = L.links.find(l => l[2] === 'br')
     stage.innerHTML = `<svg class="sky" viewBox="0 0 ${L.VW} ${L.VH}" aria-hidden="true">
       <defs>

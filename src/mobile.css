@@ -11,7 +11,8 @@ html{overflow-x:hidden}
 @supports (overflow:clip){html{overflow-x:clip}}
 img,svg,canvas,video{max-width:100%}
 .hero{min-height:100vh;min-height:100svh}
-.hz-track{height:100vh;height:100svh}
+/* the reel is one screen tall only where it scrolls sideways; on phones it stacks and must grow */
+@media(min-width:801px) and (min-height:560px){.hz-track{height:100vh;height:100svh}}
 a,button,[role=button],.chip,.node,.sc,.card{touch-action:manipulation}
 input,select,textarea{font-size:16px}
 
@@ -202,3 +203,14 @@ html.lite .ice{animation:none}
 }
 
 @media(prefers-reduced-motion:reduce){.ice,.btn.pri{animation:none!important}.ripple{display:none}}
+
+/* ---------- phones: hero window tabs fit in a 2x2 grid, timeline cards breathe ---------- */
+@media(max-width:520px){
+  .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:10px;scroll-snap-type:none}
+  .side button{justify-content:flex-start;min-height:40px;padding:8px 11px;font-size:13.5px;white-space:nowrap;background:rgba(158,227,255,.04)}
+  .side button[aria-pressed=true]::after{left:12px;right:12px;bottom:3px}
+  .hero{padding-bottom:104px}
+  .hz-panel.step{margin-bottom:36px}
+  .hz-panel.step:last-child{margin-bottom:8px}
+}
+
